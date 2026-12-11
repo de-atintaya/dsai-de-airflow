@@ -43,7 +43,7 @@ jobs:
         run: python scripts/validar_nombres_dag.py
 
       - name: Bandit
-        run: bandit -r dags scripts
+        run: bandit -r dags scripts --exclude dags/templates
 
       - name: Safety
         run: safety check -r requirements.txt

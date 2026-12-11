@@ -4,19 +4,20 @@ import os
 
 log = logging.getLogger('airflow.task')
 
+
 def upload_to_adls(
-        local_file_path = "/opt/airflow/data/sample.txt",
-        container_name = "airflow",
-        blob_name = "raw/uploaded_sample.txt",
-        wasb_conn_id = "azure_blob_storage"
+        local_file_path="/opt/airflow/data/sample.txt",
+        container_name="airflow",
+        blob_name="raw/uploaded_sample.txt",
+        wasb_conn_id="azure_blob_storage"
         ):
     try:
         if not os.path.exists(local_file_path):
             log.warning(f"==> Local file not found: {local_file_path}")
             return
-        
+
         # Connect using the connection created in UI
-        hook = WasbHook(wasb_conn_id=wasb_conn_id)    
+        hook = WasbHook(wasb_conn_id=wasb_conn_id)
         hook.load_file(
             file_path=local_file_path,
             container_name=container_name,
@@ -25,6 +26,6 @@ def upload_to_adls(
         )
 
         log.info(f"==> Uploaded {local_file_path} to {container_name}/{blob_name}")
-    except Exception as e:
+    except Exception:
         log.error("==> Failed to upload to Azure Blob", exc_info=True)
         raise
