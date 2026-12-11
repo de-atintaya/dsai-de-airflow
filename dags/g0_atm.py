@@ -14,12 +14,13 @@ default_args = {
     'retry_delay': timedelta(minutes=1),
 }
 
+
 @dag(
     dag_id="g0_atm",
     description="Uploads a local file to Azure Blob Storage with a date suffix.",
     default_args=default_args,
     start_date=datetime(2025, 1, 1, tzinfo=timezone("America/Bogota")),
-    schedule="0 12 * * 1", # Runs every monday at 12:00 local time (GMT-5)
+    schedule="0 12 * * 1",  # Runs every monday at 12:00 local time (GMT-5)
     catchup=False,
     tags=["azure", "blob", "upload"],
 )
@@ -35,5 +36,6 @@ def upload_dag():
             )
 
     call_upload()
+
 
 dag = upload_dag()
