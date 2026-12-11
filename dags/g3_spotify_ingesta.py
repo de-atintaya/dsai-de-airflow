@@ -1,4 +1,5 @@
 from airflow.decorators import dag, task, task_group
+from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator
 from pendulum import timezone
 from scripts.azure_upload import upload_to_adls
 from scripts import g3_spotify_utils as utils
@@ -23,7 +24,7 @@ default_args = {
 }
 
 @dag(
-    dag_id="g3_spotify_raw",
+    dag_id="g3_spotify_ingesta",
     description="Carga diaria de CSV de Spotify desde la carpeta local a la zona Raw de Azure.",
     default_args=default_args,
     start_date=datetime(2025, 1, 1, tzinfo=timezone("America/Lima")),
@@ -32,7 +33,7 @@ default_args = {
     max_active_runs=1, # Only one run at a time writes the control file
     tags=["g3", "spotify", "azure", "raw"],
 )
-def g3_spotify_raw():
+def g3_spotify_ingesta():
 
     # Checks every 5 minutes if the daily ranking arrived (fails after 1 hour)
     @task.sensor(poke_interval=300, timeout=3600, mode="reschedule")
@@ -142,6 +143,12 @@ def g3_spotify_raw():
 
         grupos.append(procesar_tipo())
 
-    detectar_archivos() >> grupos >> registrar_control()
+    # Cuando el Raw está listo, se lanza solo el pipeline de Databricks (Bronze -> Silver -> Gold)
+    lanzar_medallion = TriggerDagRunOperator(
+        task_id="lanzar_medallion",
+        trigger_dag_id="g3_spotify_medallion",
+    )
 
-dag = g3_spotify_raw()
+    detectar_archivos() >> grupos >> registrar_control() >> lanzar_medallion
+
+dag = g3_spotify_ingesta()

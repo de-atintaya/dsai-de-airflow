@@ -1,4 +1,4 @@
-"""Funciones de apoyo del DAG g3_spotify_raw (Grupo 3)."""
+"""Funciones de apoyo del DAG g3_spotify_ingesta (Grupo 3)."""
 from airflow.providers.microsoft.azure.hooks.wasb import WasbHook
 from pendulum import timezone
 from datetime import datetime

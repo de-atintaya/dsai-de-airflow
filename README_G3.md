@@ -9,7 +9,7 @@ Este DAG automatiza la carga diaria de esos datos a la nube, sin cambiar su cont
 
 ## Arquitectura
 ```
-data/g3/incoming/  ──►  Airflow (DAG g3_spotify_raw)  ──►  Azure · contenedor datalake · raw/airflow/G3/
+data/g3/incoming/  ──►  Airflow (DAG g3_spotify_ingesta)  ──►  Azure · contenedor datalake · raw/airflow/G3/
 (servidor simulado)      valida · carga en paralelo         ├── spotify/      datos válidos
                          · registra                         ├── _rechazados/  cuarentena
                                                             └── _control/     registro de cargas
@@ -56,11 +56,18 @@ Si un grupo falla, los otros siguen. Las fallas de conexión se reintentan 3 vec
 1. Levantar Airflow como indica el [README del curso](README.md) (`docker compose up -d`).
 2. Crear en Airflow la *Connection* `azure_blob_storage` (tipo `wasb`) con el *connection string*. **Nunca subirlo al repo.**
 3. Colocar los CSV en `data/g3/incoming/`.
-4. Activar el DAG `g3_spotify_raw` en http://localhost:8080 y ejecutarlo.
+4. Activar el DAG `g3_spotify_ingesta` en http://localhost:8080 y ejecutarlo.
 
 **Prueba de errores:** copiar a `incoming/` un archivo con columnas faltantes (debe terminar en `_rechazados/`) y una copia de un archivo ya cargado (debe quedar como `omitido_duplicado` en el registro).
 
 ## Archivos del grupo
-- `dags/g3_spotify_raw.py`: definición del DAG.
+- `dags/g3_spotify_ingesta.py`: definición del DAG.
 - `scripts/g3_spotify_utils.py`: validación, huella, registro de control y movimiento de archivos.
 - Se reutiliza `scripts/azure_upload.py` del curso para subir a Azure.
+
+## Etapa 2: Medallion en Databricks
+Al terminar `g3_spotify_ingesta`, Airflow dispara `g3_spotify_medallion`, que ejecuta en Databricks el job Bronze → Silver → Gold. Los datos se leen directo del Raw en ADLS; no se sube nada a mano a Databricks.
+
+- Diseño, Data Mesh y gobierno: [`docs/g3/`](docs/g3/arquitectura.md)
+- Notebooks, contrato y job: [`databricks/g3_spotify/`](databricks/g3_spotify/README.md)
+- Configuración adicional en Airflow: Connection `databricks_default` (host del workspace + token). Reconstruir la imagen (`docker compose up --build -d`) para instalar `apache-airflow-providers-databricks`.
