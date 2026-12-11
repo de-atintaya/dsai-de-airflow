@@ -1,0 +1,40 @@
+data_product: artist_scouting_radar
+version: 1.0.0
+domain: artistas_repertorio
+catalog: g03_aar_artist_scouting
+description: >
+  Radar de artistas para A&R: en cuántos países está cada artista en el Top 50 y con qué fuerza,
+  construido solo sobre el Gold de Spotify Market Intelligence.
+owner: Grupo 3 (equipo de datos de A&R, SoundWave Records)
+consumers:
+  - A&R (detección de artistas en alza)
+sources:
+  - spotify_market_intelligence.gold.campaign_opportunities   # Gold del producto 1, no se copia el pipeline
+
+slo:
+  frescura: se recalcula en cada corrida, justo después del Gold del producto 1
+  calidad: una fila por artista y señal siempre informada
+
+schemas:
+  bronze: "Sin uso: este producto no ingiere datos propios"
+  silver: "Sin uso: este producto no ingiere datos propios"
+  gold: Radar de artistas para A&R
+
+access:
+  gold: [g03_aar_artist_scouting_reader]
+
+tables:
+  - name: artist_scouting_radar
+    description: Una fila por artista que hoy está en el Top 50, con su presencia en países y una señal para A&R.
+    key: [artist]
+    columns:
+      - {name: as_of_date, description: Fecha del último ranking cargado}
+      - {name: artist, description: Nombre del artista}
+      - {name: countries_in_top50, description: Cantidad de países donde el artista está hoy en el Top 50}
+      - {name: countries, description: Lista de países donde está hoy}
+      - {name: best_score, description: Mejor score de oportunidad del artista entre sus países (0-100)}
+      - {name: max_momentum, description: Mayor momentum del artista entre sus países}
+      - {name: signal, description: "Fuerte (3 o más países y score >= 70), Emergente (score >= 70) o Seguimiento"}
+      - {name: followers, description: Seguidores del artista (null si no hay perfil)}
+      - {name: genres, description: Géneros del artista (null si no hay perfil)}
+      - {name: artist_popularity, description: Popularidad Spotify del artista (0-100)}

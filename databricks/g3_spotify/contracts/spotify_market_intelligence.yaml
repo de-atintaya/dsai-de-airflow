@@ -1,0 +1,80 @@
+data_product: spotify_market_intelligence
+version: 1.1.0
+domain: marketing_analytics
+catalog: g03_mkt_spotify_intel
+description: >
+  Señales diarias del Top 50 de Spotify por país para decidir en qué artistas y mercados
+  invertir publicidad.
+owner: Grupo 3 (equipo de datos de Marketing Analytics, SoundWave Records)
+consumers:
+  - Marketing (campañas por país)
+  - A&R (detección de artistas en alza)
+  - CDO (seguimiento del valor del dato)
+  - Artist Scouting Radar (producto 2, lee solo su capa Gold)
+sources:
+  - spotify/charts   # ranking diario por país (Kaggle, vía Airflow -> ADLS Raw)
+  - spotify/artists  # seguidores y géneros
+  - spotify/tracks   # catálogo de canciones
+
+slo:
+  frescura: datos del día disponibles en Gold antes de las 08:00 (Lima)
+  completitud: ranking diario cargado para todos los países esperados
+  calidad: filas rechazadas en Silver visibles en silver.*_rechazados y silver.dq_log
+
+schemas:
+  bronze: Raw sin cambios, todo como texto, con archivo de origen
+  silver: Datos limpios, tipados y sin duplicados; filas rechazadas aparte
+  gold: Tablas del data product para marketing y A&R
+
+access:   # grupos de Databricks creados con la solicitud del data product (permisos a nivel de catálogo)
+  gold:
+    - g03_mkt_spotify_intel_reader        # Marketing y CDO: solo lectura
+  silver: [g03_mkt_spotify_intel_writer]
+  bronze: [g03_mkt_spotify_intel_writer]
+
+tables:
+  - name: campaign_opportunities
+    description: Artistas que hoy están en el Top 50 de un país, con su momentum y una prioridad de campaña.
+    key: [artist, country]
+    columns:
+      - {name: as_of_date, description: Fecha del último ranking cargado}
+      - {name: country, description: Código de país del ranking (GLOBAL = ranking mundial)}
+      - {name: artist, description: Nombre del artista}
+      - {name: points_latest, description: "Puntos del último día (51 - posición, sumado por sus temas)"}
+      - {name: momentum, description: Puntos del último día menos el promedio diario de los días anteriores}
+      - {name: days_in_top50, description: Días en que apareció en el Top 50 del país}
+      - {name: best_rank, description: Mejor posición alcanzada}
+      - {name: followers, description: Seguidores del artista (null si no hay perfil en artists)}
+      - {name: genres, description: Géneros del artista (null si no hay perfil en artists)}
+      - {name: artist_popularity, description: Popularidad Spotify del artista (0-100)}
+      - {name: score, description: "Puntaje 0-100: 50% momentum, 30% puntos actuales, 20% persistencia"}
+      - {name: priority, description: "Alta (score >= 70), Media (>= 40) o Baja"}
+  - name: artist_country_daily
+    description: Peso de cada artista en el Top 50 de cada país por día.
+    key: [snapshot_date, country, artist]
+    columns:
+      - {name: snapshot_date, description: Fecha del ranking}
+      - {name: country, description: Código de país (GLOBAL = mundial)}
+      - {name: artist, description: Artista acreditado en el tema}
+      - {name: tracks_in_top50, description: Cantidad de temas del artista en el Top 50}
+      - {name: best_rank, description: Mejor posición del día}
+      - {name: avg_rank, description: Posición promedio del día}
+      - {name: points, description: "Suma de (51 - posición) de sus temas"}
+      - {name: followers, description: Seguidores del artista}
+      - {name: genres, description: Géneros del artista}
+      - {name: artist_popularity, description: Popularidad Spotify del artista (0-100)}
+      - {name: has_artist_profile, description: Si el artista se encontró en la tabla artists}
+  - name: track_longevity
+    description: Cuántos días se mantiene cada canción en el Top 50 de cada país.
+    key: [spotify_id, country]
+    columns:
+      - {name: spotify_id, description: Id de la canción en Spotify}
+      - {name: country, description: Código de país (GLOBAL = mundial)}
+      - {name: track_name, description: Nombre de la canción}
+      - {name: artists, description: Artistas de la canción}
+      - {name: first_seen, description: Primer día en el ranking}
+      - {name: last_seen, description: Último día en el ranking}
+      - {name: days_in_top50, description: Días en el ranking dentro del histórico cargado}
+      - {name: best_rank, description: Mejor posición alcanzada}
+      - {name: last_rank, description: Posición del último día en que apareció}
+      - {name: is_active, description: Si estuvo en el ranking más reciente}
