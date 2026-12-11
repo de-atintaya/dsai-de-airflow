@@ -1,0 +1,34 @@
+data_product: resistencia
+domain: calidad
+table: vw_efecto_por_material
+layer: gold
+description: Contrato generado automáticamente para vw_efecto_por_material
+owner: edwin.tapia@utec.edu.pe
+generated_at: '2026-12-11T05:57:38.119069'
+schema:
+- name: orden
+  type: int
+  description: Orden de presentacion del material
+- name: material
+  type: string
+  description: Material de la receta
+- name: cambio_kg_m3
+  type: double
+  description: Kg por m3 que cambia el material al pasar de la receta candidata a
+    la tipica. Negativo si se usa menos
+- name: precio_soles_kg
+  type: double
+  description: Precio supuesto del material en soles por kg, tomado de tb_parametros_costo
+- name: efecto_soles_m3
+  type: double
+  description: 'Efecto en soles por m3: positivo es ahorro, negativo es costo adicional.
+    La suma es el ahorro neto por m3'
+expectations:
+  freshness: updated_daily
+  quality:
+  - rule: material IS NOT NULL
+    level: error
+  - rule: precio_soles_kg IS NOT NULL
+    level: error
+  - rule: efecto_soles_m3 IS NOT NULL
+    level: error

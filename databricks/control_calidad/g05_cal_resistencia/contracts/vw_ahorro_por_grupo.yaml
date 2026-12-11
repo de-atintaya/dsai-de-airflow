@@ -1,0 +1,45 @@
+data_product: resistencia
+domain: calidad
+table: vw_ahorro_por_grupo
+layer: gold
+description: Contrato generado automáticamente para vw_ahorro_por_grupo
+owner: edwin.tapia@utec.edu.pe
+generated_at: '2026-12-11T05:57:37.329517'
+schema:
+- name: grupo_orden
+  type: int
+  description: Orden del grupo de resistencia, de 1 (menor resistencia) a 5 (mayor)
+- name: grupo_resistencia
+  type: string
+  description: Grupo de resistencia a 28 dias
+- name: recetas
+  type: bigint
+  description: Cantidad de recetas con ensayo a 28 dias en el grupo
+- name: candidatas
+  type: bigint
+  description: Cantidad de recetas candidatas a rediseno en el grupo
+- name: costo_tipico_m3
+  type: double
+  description: Costo en soles por m3 de la receta tipica del grupo, con precios supuestos
+- name: costo_candidata_m3
+  type: double
+  description: Costo promedio en soles por m3 de las recetas candidatas del grupo,
+    con precios supuestos
+- name: ahorro_neto_m3
+  type: double
+  description: Soles por m3 que se ahorran al cambiar una candidata por la tipica.
+    Negativo si no hay ahorro
+- name: incluye_en_meta
+  type: boolean
+  description: Verdadero si el grupo entra en la meta de ahorro
+expectations:
+  freshness: updated_daily
+  quality:
+  - rule: grupo_orden IS NOT NULL
+    level: error
+  - rule: grupo_resistencia IS NOT NULL
+    level: error
+  - rule: recetas IS NOT NULL
+    level: error
+  - rule: costo_tipico_m3 IS NOT NULL
+    level: error

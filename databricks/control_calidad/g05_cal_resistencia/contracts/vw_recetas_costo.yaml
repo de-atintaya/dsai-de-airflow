@@ -1,0 +1,87 @@
+data_product: resistencia
+domain: calidad
+table: vw_recetas_costo
+layer: gold
+description: Contrato generado automáticamente para vw_recetas_costo
+owner: edwin.tapia@utec.edu.pe
+generated_at: '2026-12-11T05:57:36.620461'
+schema:
+- name: receta_id
+  type: string
+  description: Identificador de la receta, derivado de sus siete dosificaciones
+- name: grupo_orden
+  type: int
+  description: Orden del grupo de resistencia, de 1 (menor resistencia) a 5 (mayor)
+- name: grupo_resistencia
+  type: string
+  description: Grupo de resistencia a 28 dias al que pertenece la receta
+- name: cemento_kg_m3
+  type: double
+  description: Cemento en kg por m3 de concreto
+- name: escoria_kg_m3
+  type: double
+  description: Escoria de alto horno en kg por m3 de concreto
+- name: ceniza_kg_m3
+  type: double
+  description: Ceniza volante en kg por m3 de concreto
+- name: agua_kg_m3
+  type: double
+  description: Agua en kg por m3 de concreto
+- name: aditivo_kg_m3
+  type: double
+  description: Superplastificante en kg por m3 de concreto
+- name: piedra_kg_m3
+  type: double
+  description: Agregado grueso en kg por m3 de concreto
+- name: arena_kg_m3
+  type: double
+  description: Agregado fino en kg por m3 de concreto
+- name: resistencia_28d_mpa
+  type: double
+  description: Resistencia a compresion a 28 dias en MPa, promedio de los ensayos
+    de la receta
+- name: ensayos_28d
+  type: bigint
+  description: Cantidad de ensayos a 28 dias de la receta
+- name: kg_cemento_por_mpa
+  type: double
+  description: Kg de cemento por m3 por cada MPa de resistencia a 28 dias
+- name: es_candidata
+  type: boolean
+  description: Verdadero si la receta esta en el 25 por ciento que mas cemento usa
+    por MPa en su grupo
+- name: incluye_en_meta
+  type: boolean
+  description: Verdadero si el grupo de la receta entra en la meta de ahorro
+- name: costo_m3
+  type: double
+  description: Costo de materiales en soles por m3, con los precios supuestos de tb_parametros_costo
+- name: costo_tipico_m3
+  type: double
+  description: 'Costo en soles por m3 de la receta tipica del grupo: promedio de las
+    no candidatas'
+- name: sobrecosto_m3
+  type: double
+  description: Costo de la receta menos el costo tipico de su grupo, en soles por
+    m3
+- name: ranking_sobrecosto
+  type: int
+  description: Posicion de la receta en su grupo, de mayor a menor sobrecosto
+- name: inserted_at
+  type: timestamp
+  description: Fecha y hora del ultimo calculo
+expectations:
+  freshness: updated_daily
+  quality:
+  - rule: receta_id IS NOT NULL
+    level: error
+  - rule: grupo_resistencia IS NOT NULL
+    level: error
+  - rule: cemento_kg_m3 IS NOT NULL
+    level: error
+  - rule: resistencia_28d_mpa IS NOT NULL
+    level: error
+  - rule: es_candidata IS NOT NULL
+    level: error
+  - rule: costo_m3 IS NOT NULL
+    level: error

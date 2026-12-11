@@ -12,3 +12,11 @@ __pycache__
 
 # Ignore all files inside data folder
 data/
+
+.vscode/
+
+__pycache__/
+.pytest_cache/
+.venv/
+*.tar.gz
+.mypy_cache/
