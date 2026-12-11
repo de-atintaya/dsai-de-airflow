@@ -1,0 +1,43 @@
+data_product: resistencia
+domain: calidad
+table: vw_ahorro_anual
+layer: gold
+description: Contrato generado automáticamente para vw_ahorro_anual
+owner: edwin.tapia@utec.edu.pe
+generated_at: '2026-12-11T05:57:38.750627'
+schema:
+- name: volumen_anual_m3
+  type: double
+  description: Volumen anual supuesto de concreto en m3
+- name: recetas_28d
+  type: bigint
+  description: Cantidad de recetas con ensayo a 28 dias
+- name: recetas_candidatas
+  type: bigint
+  description: Cantidad de recetas candidatas que entran en la meta de ahorro
+- name: pct_recetas_candidatas
+  type: double
+  description: Recetas candidatas entre recetas totales. Se usa como parte del volumen,
+    suponiendo igual volumen por receta
+- name: adopcion
+  type: double
+  description: Parte del volumen de candidatas que se redisena. Supuesto de la meta
+- name: m3_redisenados
+  type: double
+  description: M3 al ano que pasan de receta candidata a receta tipica
+- name: ahorro_neto_m3
+  type: double
+  description: Ahorro neto promedio en soles por m3 redisenado, con precios supuestos
+- name: ahorro_anual_soles
+  type: double
+  description: 'Ahorro anual estimado en soles. Es hipotetico: depende de precios,
+    volumen y adopcion supuestos'
+expectations:
+  freshness: updated_daily
+  quality:
+  - rule: volumen_anual_m3 IS NOT NULL
+    level: error
+  - rule: recetas_28d IS NOT NULL
+    level: error
+  - rule: ahorro_anual_soles IS NOT NULL
+    level: error

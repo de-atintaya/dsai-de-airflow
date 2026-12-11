@@ -27,6 +27,12 @@ En Airflow (http://localhost:8081) hay que definir la conexión `utec_blob_stora
 {"connection_string": "<connection_string>"}
 ```
 
+# CASO DE USO FINAL: DATA PRODUCT EN DATABRICKS
+
+El consolidado que el DAG sube al Data Lake alimenta el Data Product `g05_cal_resistencia` (dominio Control de Calidad), construido en Databricks con capas Bronze, Silver y Gold.
+
+Los notebooks, los contratos de datos y los pasos para desplegarlo están en [`databricks/control_calidad/g05_cal_resistencia`](databricks/control_calidad/g05_cal_resistencia/README.md).
+
 # APACHE AIRFLOW WITH DOCKER
 - Airflow official documentation
 Steps: https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html
