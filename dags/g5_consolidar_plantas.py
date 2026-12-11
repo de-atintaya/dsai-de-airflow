@@ -37,6 +37,7 @@ default_args = {
     "retry_delay": timedelta(minutes=5),
 }
 
+
 @dag(
     dag_id="g5_consolidar_plantas",
     description="Consolida los CSV de las 12 plantas y sube el archivo a Azure Blob Storage.",
