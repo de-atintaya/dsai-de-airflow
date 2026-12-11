@@ -137,8 +137,10 @@ python scripts/generar_diccionario.py              # docs/diccionario_datos.md, 
 ```
 
 Las presentaciones usan la plantilla UTEC Posgrado de las clases (`scripts/assets/plantilla_utec.pptx`) e iconos
-Lucide (`scripts/assets/iconos/`, licencia ISC). Si existen capturas en `presentation/evidencia/`, se insertan sin
-deformarse; si no, se usan gráficos nativos con las mismas consultas del tablero.
+Lucide en PNG (`scripts/assets/iconos/<nombre>_<color>.png`, licencia ISC). `scripts/assets/` **no se versiona**: para
+regenerar las presentaciones hay que colocar ahí la plantilla y los iconos (o pasar otra plantilla con
+`--plantilla`). Si existen capturas en `presentation/evidencia/`, se insertan sin deformarse; si no, se usan gráficos
+nativos con las mismas consultas del tablero.
 
 ## Pruebas locales
 

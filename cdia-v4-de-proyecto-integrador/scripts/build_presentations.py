@@ -6,6 +6,7 @@ Uso (desde la raíz del repo):
 
 - Plantilla: scripts/assets/plantilla_utec.pptx (diseño UTEC Posgrado de las clases, tomado del
   avance parcial): se conservan su patrón y diseños, y se reemplazan todas las diapositivas.
+  scripts/assets/ (plantilla e iconos) no se versiona: debe existir en local para generar los .pptx.
 - Ejecutiva: 10 diapositivas con la estructura de la asesoría final (gancho, problema, propuesta,
   valor, construcción, integración, tablero, roadmap, cierre); el guion va en las notas
   (scripts/guion_ejecutivo.py). Técnica: negocio y DPs, Data Mesh, fuentes y pipelines,

@@ -50,3 +50,6 @@ desktop.ini
 
 # --- Temporales de PowerPoint / renders de revisión ---
 presentation/_build/
+
+# --- Recursos de las presentaciones (plantilla UTEC e iconos): solo en local ---
+scripts/assets/
