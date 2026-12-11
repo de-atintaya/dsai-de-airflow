@@ -1,0 +1,1245 @@
+{
+  "datasets": [
+    {
+      "name": "ds_consumo",
+      "displayName": "Consumo diario (DP1)",
+      "queryLines": [
+        "SELECT fecha, CASE segmento WHEN 'CLIENTE_LIBRE' THEN 'Clientes Libres' ELSE 'Maxímetros' END AS segmento, tarifa, suministro_id, alerta_consumo,\n",
+        "  CASE WHEN alerta_consumo = 'ALTA' THEN 1 ELSE 0 END AS dia_alerta_alta,\n",
+        "  CASE WHEN alerta_consumo = 'MEDIA' THEN 1 ELSE 0 END AS dia_alerta_media\n",
+        "FROM dp_consumo_diario_suministro\n"
+      ]
+    },
+    {
+      "name": "ds_consumo_alta",
+      "displayName": "Desvíos de consumo ALTO (DP1)",
+      "queryLines": [
+        "SELECT fecha, suministro_id, CASE segmento WHEN 'CLIENTE_LIBRE' THEN 'Clientes Libres' ELSE 'Maxímetros' END AS segmento, tarifa, energia_kwh, energia_ref_mismo_dia_kwh,\n",
+        "  variacion_vs_ref_pct / 100 AS variacion\n",
+        "FROM dp_consumo_diario_suministro\n",
+        "WHERE alerta_consumo = 'ALTA'\n",
+        "ORDER BY fecha DESC, abs(variacion_vs_ref_pct) DESC\n"
+      ]
+    },
+    {
+      "name": "ds_demanda",
+      "displayName": "Calificación tarifaria (DP2)",
+      "queryLines": [
+        "SELECT suministro_id, CASE segmento WHEN 'CLIENTE_LIBRE' THEN 'Clientes Libres' ELSE 'Maxímetros' END AS segmento, tarifa, nivel_tension, indica_califica, calificacion_estimada,\n",
+        "  factor_calificacion, demanda_max_kw, demanda_max_hp_kw,\n",
+        "  CASE WHEN posible_recalificacion THEN 1 ELSE 0 END AS posible_recalificacion\n",
+        "FROM dp_maxima_demanda_mensual\n",
+        "WHERE calificacion_estimada IS NOT NULL\n"
+      ]
+    },
+    {
+      "name": "ds_recalificacion",
+      "displayName": "Posibles recalificaciones (DP2)",
+      "queryLines": [
+        "SELECT suministro_id, CASE segmento WHEN 'CLIENTE_LIBRE' THEN 'Clientes Libres' ELSE 'Maxímetros' END AS segmento, tarifa, nivel_tension,\n",
+        "  CASE indica_califica WHEN 'S' THEN 'Presente en punta' WHEN 'N' THEN 'Fuera de punta' ELSE indica_califica END AS calificacion_declarada,\n",
+        "  CASE calificacion_estimada WHEN 'PRESENTE_EN_PUNTA' THEN 'Presente en punta' ELSE 'Fuera de punta' END AS calificacion_medida,\n",
+        "  factor_calificacion, demanda_max_kw, demanda_max_hp_kw\n",
+        "FROM dp_maxima_demanda_mensual\n",
+        "WHERE posible_recalificacion\n",
+        "ORDER BY demanda_max_kw DESC\n"
+      ]
+    },
+    {
+      "name": "ds_telemetria",
+      "displayName": "Salud de la telemetría (DP3)",
+      "queryLines": [
+        "SELECT suministro_id, CASE segmento WHEN 'CLIENTE_LIBRE' THEN 'Clientes Libres' ELSE 'Maxímetros' END AS segmento, tarifa, CASE estado_telemetria WHEN 'OK' THEN 'OK' WHEN 'SIN_COMUNICACION' THEN 'Sin comunicación' WHEN 'SIN_CONSUMO_REGISTRADO' THEN 'Sin consumo registrado' WHEN 'CEROS_FRECUENTES' THEN 'Ceros frecuentes' WHEN 'INTERMITENTE' THEN 'Intermitente' ELSE estado_telemetria END AS estado, prioridad_atencion,\n",
+        "  CASE WHEN segmento = 'REGULADO_MAXIMETRO' AND estado_telemetria <> 'OK' THEN 1 ELSE 0 END AS maximetro_a_revisar\n",
+        "FROM dp_salud_telemetria_suministro\n"
+      ]
+    },
+    {
+      "name": "ds_telemetria_atencion",
+      "displayName": "Medidores a revisar (DP3)",
+      "queryLines": [
+        "SELECT suministro_id, CASE segmento WHEN 'CLIENTE_LIBRE' THEN 'Clientes Libres' ELSE 'Maxímetros' END AS segmento, tarifa, CASE estado_telemetria WHEN 'OK' THEN 'OK' WHEN 'SIN_COMUNICACION' THEN 'Sin comunicación' WHEN 'SIN_CONSUMO_REGISTRADO' THEN 'Sin consumo registrado' WHEN 'CEROS_FRECUENTES' THEN 'Ceros frecuentes' WHEN 'INTERMITENTE' THEN 'Intermitente' ELSE estado_telemetria END AS estado, prioridad_atencion,\n",
+        "  CAST(completitud_pct AS DOUBLE) / 100 AS completitud, dias_sin_lectura, accion_sugerida\n",
+        "FROM dp_salud_telemetria_suministro\n",
+        "WHERE estado_telemetria <> 'OK'\n",
+        "ORDER BY prioridad_atencion, completitud_pct, suministro_id\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "resumen",
+      "displayName": "Resumen",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "encabezado",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Grandes clientes · Luz del Sur\n",
+                "\n",
+                "Medición de 15 minutos de **Clientes Libres** y **Maxímetros**, marzo 2025. Tres Data Products publicados como vistas Gold en `g1_catalog.gold`: consumo diario (Comercial · Grandes Clientes), máxima demanda (Comercial · Tarifas) y salud de la telemetría (Operaciones · Medición)."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filtro-segmento",
+            "queries": [
+              {
+                "name": "ds_consumo_segmento",
+                "query": {
+                  "datasetName": "ds_consumo",
+                  "fields": [
+                    {
+                      "name": "segmento",
+                      "expression": "`segmento`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "ds_demanda_segmento",
+                "query": {
+                  "datasetName": "ds_demanda",
+                  "fields": [
+                    {
+                      "name": "segmento",
+                      "expression": "`segmento`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "ds_telemetria_segmento",
+                "query": {
+                  "datasetName": "ds_telemetria",
+                  "fields": [
+                    {
+                      "name": "segmento",
+                      "expression": "`segmento`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "ds_telemetria_atencion_segmento",
+                "query": {
+                  "datasetName": "ds_telemetria_atencion",
+                  "fields": [
+                    {
+                      "name": "segmento",
+                      "expression": "`segmento`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "segmento",
+                    "displayName": "Segmento",
+                    "queryName": "ds_consumo_segmento"
+                  },
+                  {
+                    "fieldName": "segmento",
+                    "displayName": "Segmento",
+                    "queryName": "ds_demanda_segmento"
+                  },
+                  {
+                    "fieldName": "segmento",
+                    "displayName": "Segmento",
+                    "queryName": "ds_telemetria_segmento"
+                  },
+                  {
+                    "fieldName": "segmento",
+                    "displayName": "Segmento",
+                    "queryName": "ds_telemetria_atencion_segmento"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Segmento"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filtro-tarifa",
+            "queries": [
+              {
+                "name": "ds_consumo_tarifa",
+                "query": {
+                  "datasetName": "ds_consumo",
+                  "fields": [
+                    {
+                      "name": "tarifa",
+                      "expression": "`tarifa`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "ds_demanda_tarifa",
+                "query": {
+                  "datasetName": "ds_demanda",
+                  "fields": [
+                    {
+                      "name": "tarifa",
+                      "expression": "`tarifa`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "ds_telemetria_tarifa",
+                "query": {
+                  "datasetName": "ds_telemetria",
+                  "fields": [
+                    {
+                      "name": "tarifa",
+                      "expression": "`tarifa`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "ds_telemetria_atencion_tarifa",
+                "query": {
+                  "datasetName": "ds_telemetria_atencion",
+                  "fields": [
+                    {
+                      "name": "tarifa",
+                      "expression": "`tarifa`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "tarifa",
+                    "displayName": "Tarifa",
+                    "queryName": "ds_consumo_tarifa"
+                  },
+                  {
+                    "fieldName": "tarifa",
+                    "displayName": "Tarifa",
+                    "queryName": "ds_demanda_tarifa"
+                  },
+                  {
+                    "fieldName": "tarifa",
+                    "displayName": "Tarifa",
+                    "queryName": "ds_telemetria_tarifa"
+                  },
+                  {
+                    "fieldName": "tarifa",
+                    "displayName": "Tarifa",
+                    "queryName": "ds_telemetria_atencion_tarifa"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tarifa"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-suministros",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_telemetria",
+                  "fields": [
+                    {
+                      "name": "count(suministro_id)",
+                      "expression": "COUNT(`suministro_id`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "count(suministro_id)",
+                  "displayName": "Suministros monitoreados",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "title": "Suministros monitoreados",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-desvios",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_consumo",
+                  "fields": [
+                    {
+                      "name": "sum(dia_alerta_alta)",
+                      "expression": "SUM(`dia_alerta_alta`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(dia_alerta_alta)",
+                  "displayName": "Días-suministro con desvío alto",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "title": "Días-suministro con desvío alto",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 4,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-recalificaciones",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_demanda",
+                  "fields": [
+                    {
+                      "name": "sum(posible_recalificacion)",
+                      "expression": "SUM(`posible_recalificacion`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(posible_recalificacion)",
+                  "displayName": "Posibles recalificaciones",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "title": "Posibles recalificaciones",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-maximetros",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_telemetria",
+                  "fields": [
+                    {
+                      "name": "sum(maximetro_a_revisar)",
+                      "expression": "SUM(`maximetro_a_revisar`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(maximetro_a_revisar)",
+                  "displayName": "Maxímetros a revisar",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "title": "Maxímetros a revisar",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 4,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "dp1-desvios-por-dia",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_consumo",
+                  "fields": [
+                    {
+                      "name": "daily(fecha)",
+                      "expression": "DATE_TRUNC(\"DAY\", `fecha`)"
+                    },
+                    {
+                      "name": "sum(dia_alerta_alta)",
+                      "expression": "SUM(`dia_alerta_alta`)"
+                    },
+                    {
+                      "name": "sum(dia_alerta_media)",
+                      "expression": "SUM(`dia_alerta_media`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "daily(fecha)",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Día"
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "sum(dia_alerta_alta)",
+                      "displayName": "Desvío alto (≥ 50 %)"
+                    },
+                    {
+                      "fieldName": "sum(dia_alerta_media)",
+                      "displayName": "Desvío medio (25–50 %)"
+                    }
+                  ]
+                },
+                "color": {
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Desvío alto (≥ 50 %)",
+                        "color": "#D9662B"
+                      },
+                      {
+                        "value": "Desvío medio (25–50 %)",
+                        "color": "#F2C2A0"
+                      }
+                    ]
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "¿A quién llamar hoy? · Suministros con desvío de consumo por día",
+                "showDescription": true,
+                "description": "Consumo del día frente al mismo día de semanas anteriores. Las alertas empiezan el 15/03, cuando hay 2 semanas de historia."
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 7,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "dp2-recalificacion-por-tarifa",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_demanda",
+                  "fields": [
+                    {
+                      "name": "tarifa",
+                      "expression": "`tarifa`"
+                    },
+                    {
+                      "name": "sum(posible_recalificacion)",
+                      "expression": "SUM(`posible_recalificacion`)"
+                    },
+                    {
+                      "name": "count(suministro_id)",
+                      "expression": "COUNT(`suministro_id`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "tarifa",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Tarifa"
+                },
+                "y": {
+                  "fieldName": "sum(posible_recalificacion)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Posibles recalificaciones"
+                },
+                "extra": [
+                  {
+                    "fieldName": "count(suministro_id)",
+                    "displayName": "Suministros calificables"
+                  }
+                ],
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "¿Qué tarifa revisar? · Posibles recalificaciones por tarifa",
+                "showDescription": true,
+                "description": "Calificación medida (presente / fuera de punta) distinta de la declarada. Solo tarifas calificables: BT3, BT4, MT3, MT4."
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 7,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "dp3-medidores-por-estado",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_telemetria",
+                  "fields": [
+                    {
+                      "name": "estado",
+                      "expression": "`estado`"
+                    },
+                    {
+                      "name": "count(suministro_id)",
+                      "expression": "COUNT(`suministro_id`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "count(suministro_id)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Suministros"
+                },
+                "y": {
+                  "fieldName": "estado",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "custom-order",
+                      "orderedValues": [
+                        "OK",
+                        "Sin consumo registrado",
+                        "Sin comunicación",
+                        "Ceros frecuentes",
+                        "Intermitente"
+                      ]
+                    }
+                  },
+                  "displayName": "Estado"
+                },
+                "color": {
+                  "fieldName": "estado",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "OK",
+                        "color": "#BDBBBC"
+                      },
+                      {
+                        "value": "Sin consumo registrado",
+                        "color": "#D9662B"
+                      },
+                      {
+                        "value": "Sin comunicación",
+                        "color": "#D9662B"
+                      },
+                      {
+                        "value": "Ceros frecuentes",
+                        "color": "#E9A273"
+                      },
+                      {
+                        "value": "Intermitente",
+                        "color": "#E9A273"
+                      }
+                    ]
+                  },
+                  "displayName": "Estado"
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "¿Qué medidor visitar primero? · Suministros por estado de la telemetría",
+                "showDescription": true,
+                "description": "Prioridad 1: sin comunicación o sin consumo. Prioridad 2: ceros frecuentes o intermitente."
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 7,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "dp3-lista-campo",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_telemetria_atencion",
+                  "fields": [
+                    {
+                      "name": "suministro_id",
+                      "expression": "`suministro_id`"
+                    },
+                    {
+                      "name": "segmento",
+                      "expression": "`segmento`"
+                    },
+                    {
+                      "name": "tarifa",
+                      "expression": "`tarifa`"
+                    },
+                    {
+                      "name": "estado",
+                      "expression": "`estado`"
+                    },
+                    {
+                      "name": "prioridad_atencion",
+                      "expression": "`prioridad_atencion`"
+                    },
+                    {
+                      "name": "completitud",
+                      "expression": "`completitud`"
+                    },
+                    {
+                      "name": "dias_sin_lectura",
+                      "expression": "`dias_sin_lectura`"
+                    },
+                    {
+                      "name": "accion_sugerida",
+                      "expression": "`accion_sugerida`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "suministro_id",
+                    "displayName": "Suministro"
+                  },
+                  {
+                    "fieldName": "segmento",
+                    "displayName": "Segmento"
+                  },
+                  {
+                    "fieldName": "tarifa",
+                    "displayName": "Tarifa"
+                  },
+                  {
+                    "fieldName": "estado",
+                    "displayName": "Estado"
+                  },
+                  {
+                    "fieldName": "prioridad_atencion",
+                    "displayName": "Prioridad"
+                  },
+                  {
+                    "fieldName": "completitud",
+                    "displayName": "Completitud",
+                    "format": {
+                      "type": "number-percent",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 1
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "dias_sin_lectura",
+                    "displayName": "Días sin lectura"
+                  },
+                  {
+                    "fieldName": "accion_sugerida",
+                    "displayName": "Acción sugerida"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Lista de trabajo de Medición · medidores a revisar (prioridad 1 primero)"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 12,
+            "height": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "listas",
+      "displayName": "Listas de trabajo",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "encabezado-listas",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Listas de trabajo comerciales\n",
+                "\n",
+                "Detalle por suministro para Gestión Tarifaria (DP2) y Grandes Clientes (DP1)."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filtro-segmento-listas",
+            "queries": [
+              {
+                "name": "ds_recalificacion_segmento",
+                "query": {
+                  "datasetName": "ds_recalificacion",
+                  "fields": [
+                    {
+                      "name": "segmento",
+                      "expression": "`segmento`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "ds_consumo_alta_segmento",
+                "query": {
+                  "datasetName": "ds_consumo_alta",
+                  "fields": [
+                    {
+                      "name": "segmento",
+                      "expression": "`segmento`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "segmento",
+                    "displayName": "Segmento",
+                    "queryName": "ds_recalificacion_segmento"
+                  },
+                  {
+                    "fieldName": "segmento",
+                    "displayName": "Segmento",
+                    "queryName": "ds_consumo_alta_segmento"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Segmento"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filtro-tarifa-listas",
+            "queries": [
+              {
+                "name": "ds_recalificacion_tarifa",
+                "query": {
+                  "datasetName": "ds_recalificacion",
+                  "fields": [
+                    {
+                      "name": "tarifa",
+                      "expression": "`tarifa`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "ds_consumo_alta_tarifa",
+                "query": {
+                  "datasetName": "ds_consumo_alta",
+                  "fields": [
+                    {
+                      "name": "tarifa",
+                      "expression": "`tarifa`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "tarifa",
+                    "displayName": "Tarifa",
+                    "queryName": "ds_recalificacion_tarifa"
+                  },
+                  {
+                    "fieldName": "tarifa",
+                    "displayName": "Tarifa",
+                    "queryName": "ds_consumo_alta_tarifa"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tarifa"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "dp2-lista-recalificacion",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_recalificacion",
+                  "fields": [
+                    {
+                      "name": "suministro_id",
+                      "expression": "`suministro_id`"
+                    },
+                    {
+                      "name": "tarifa",
+                      "expression": "`tarifa`"
+                    },
+                    {
+                      "name": "nivel_tension",
+                      "expression": "`nivel_tension`"
+                    },
+                    {
+                      "name": "calificacion_declarada",
+                      "expression": "`calificacion_declarada`"
+                    },
+                    {
+                      "name": "calificacion_medida",
+                      "expression": "`calificacion_medida`"
+                    },
+                    {
+                      "name": "factor_calificacion",
+                      "expression": "`factor_calificacion`"
+                    },
+                    {
+                      "name": "demanda_max_kw",
+                      "expression": "`demanda_max_kw`"
+                    },
+                    {
+                      "name": "demanda_max_hp_kw",
+                      "expression": "`demanda_max_hp_kw`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "suministro_id",
+                    "displayName": "Suministro"
+                  },
+                  {
+                    "fieldName": "tarifa",
+                    "displayName": "Tarifa"
+                  },
+                  {
+                    "fieldName": "nivel_tension",
+                    "displayName": "Tensión"
+                  },
+                  {
+                    "fieldName": "calificacion_declarada",
+                    "displayName": "Calificación declarada"
+                  },
+                  {
+                    "fieldName": "calificacion_medida",
+                    "displayName": "Calificación medida"
+                  },
+                  {
+                    "fieldName": "factor_calificacion",
+                    "displayName": "Factor de calificación",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "exact",
+                        "places": 2
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "demanda_max_kw",
+                    "displayName": "Máx. demanda (kW)",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 1
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "demanda_max_hp_kw",
+                    "displayName": "Máx. demanda en punta (kW)",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Posibles recalificaciones tarifarias (mayor demanda primero)"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 12,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "dp1-lista-desvios",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_consumo_alta",
+                  "fields": [
+                    {
+                      "name": "fecha",
+                      "expression": "`fecha`"
+                    },
+                    {
+                      "name": "suministro_id",
+                      "expression": "`suministro_id`"
+                    },
+                    {
+                      "name": "segmento",
+                      "expression": "`segmento`"
+                    },
+                    {
+                      "name": "tarifa",
+                      "expression": "`tarifa`"
+                    },
+                    {
+                      "name": "energia_kwh",
+                      "expression": "`energia_kwh`"
+                    },
+                    {
+                      "name": "energia_ref_mismo_dia_kwh",
+                      "expression": "`energia_ref_mismo_dia_kwh`"
+                    },
+                    {
+                      "name": "variacion",
+                      "expression": "`variacion`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "fecha",
+                    "displayName": "Día"
+                  },
+                  {
+                    "fieldName": "suministro_id",
+                    "displayName": "Suministro"
+                  },
+                  {
+                    "fieldName": "segmento",
+                    "displayName": "Segmento"
+                  },
+                  {
+                    "fieldName": "tarifa",
+                    "displayName": "Tarifa"
+                  },
+                  {
+                    "fieldName": "energia_kwh",
+                    "displayName": "Energía del día (kWh)",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 1
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "energia_ref_mismo_dia_kwh",
+                    "displayName": "Referencia (kWh)",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 1
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "variacion",
+                    "displayName": "Variación",
+                    "format": {
+                      "type": "number-percent",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Desvíos de consumo alto (≥ 50 %), día más reciente primero"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 12,
+            "height": 8
+          }
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#F3F3F3",
+        "dark": "#1F272D"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF",
+        "dark": "#11171C"
+      },
+      "widgetBorderColor": {
+        "light": "#FFFFFF",
+        "dark": "#11171C"
+      },
+      "fontColor": {
+        "light": "#4E4B4C",
+        "dark": "#E8ECF0"
+      },
+      "selectionColor": {
+        "light": "#0092C7",
+        "dark": "#8ACAFF"
+      },
+      "visualizationColors": [
+        "#0092C7",
+        "#D9662B",
+        "#7A5195",
+        "#2E9D73",
+        "#BDBBBC",
+        "#F2C2A0"
+      ],
+      "widgetHeaderAlignment": "LEFT"
+    }
+  }
+}

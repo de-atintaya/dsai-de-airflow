@@ -1,0 +1,223 @@
+# Contrato de datos · Data Product 2 · Monitoreo de Máxima Demanda (Maxímetros)
+# Lo valida automáticamente la tarea `gobierno_calidad` del workflow en cada ejecución.
+# La sección `esquema` se genera desde Unity Catalog (scripts/generar_contratos.py).
+contrato_version: 1.0.0
+data_product:
+  id: dp_maxima_demanda
+  nombre: Monitoreo de Máxima Demanda
+  descripcion: >-
+    Máxima demanda mensual (total y en hora punta) por suministro con su momento de
+    ocurrencia, calificación tarifaria estimada frente a la declarada, alertas de picos
+    atípicos diarios y curva de carga típica por segmento en intervalos de 15 minutos.
+  problema_negocio: >-
+    La máxima demanda define el cargo por potencia y la calificación tarifaria (presente o
+    fuera de punta), pero hoy solo se conoce al facturar: no hay alertas tempranas de picos
+    ni control de calificaciones desactualizadas, lo que genera reclamos e ingresos en riesgo.
+dominio:
+  nombre: Comercial - Tarifas y Grandes Clientes
+  codigo: cmc
+  owner: Jefatura de Gestión Tarifaria (Luz del Sur)
+  equipo_responsable: Grupo 1 - AJREAR (equipo de datos del dominio)
+consumidores:
+  - rol: Gestión tarifaria
+    uso: Revisar suministros con posible_recalificacion = TRUE antes del cierre del mes.
+  - rol: Ejecutivos de grandes clientes
+    uso: Asesorar al cliente para desplazar carga fuera de punta ante alertas de picos.
+  - rol: Planeamiento de la red de distribución
+    uso: Dimensionar la demanda agregada por segmento y franja horaria (curva de carga).
+fuentes:
+  - g1_catalog.silver.consumo_diario_suministro
+  - g1_catalog.silver.fact_lectura_15min
+  - g1_catalog.silver.dim_suministro
+salida:
+  catalogo: g1_catalog
+  esquema: gold
+  vistas:
+    - dp_maxima_demanda_mensual
+    - dp_alertas_maxima_demanda
+    - dp_curva_carga_segmento
+slo:
+  frecuencia_actualizacion: Semanal (lunes) o al llegar nuevos archivos a la zona Raw
+  frescura_max_horas: 192
+  completitud_min_pct: 95
+  disponibilidad: Consulta vía SQL Warehouse serverless y Catalog Explorer
+acceso:
+  clasificacion: Confidencial - uso interno
+  grupo_reader: g1_cmc_demanda_reader
+  grupo_writer: g1_cmc_demanda_writer
+  grupo_admin: g1_cmc_demanda_admin
+etiquetas:
+  dominio: comercial_tarifas
+  data_product: maxima_demanda
+  clasificacion: confidencial
+  capa: gold
+expectativas:
+  dp_maxima_demanda_mensual:
+    no_nulos: [suministro_id, segmento, periodo, demanda_max_kw, fecha_hora_demanda_max, horas_punta_mes]
+    unicos:
+      - [segmento, suministro_id, periodo]
+    rangos:
+      demanda_max_kw: {min: 0}
+      factor_calificacion: {min: 0, max: 1}
+    valores_permitidos:
+      calificacion_estimada: [PRESENTE_EN_PUNTA, FUERA_DE_PUNTA]
+  dp_alertas_maxima_demanda:
+    no_nulos: [suministro_id, fecha, demanda_max_kw, mediana_diaria_mes_kw, severidad]
+    unicos:
+      - [segmento, suministro_id, fecha]
+    rangos:
+      ratio_vs_mediana: {min: 1.5}
+    valores_permitidos:
+      severidad: [BAJA, MEDIA, ALTA]
+  dp_curva_carga_segmento:
+    no_nulos: [periodo, segmento, tarifa, tipo_dia, intervalo_dia, demanda_promedio_kw]
+    unicos:
+      - [periodo, segmento, tarifa, nivel_tension, tipo_dia, intervalo_dia]
+    rangos:
+      intervalo_dia: {min: 1, max: 96}
+# --- Generado desde Unity Catalog (scripts/generar_contratos.py): no editar a mano ---
+esquema:
+  dp_maxima_demanda_mensual:
+  - nombre: suministro_id
+    tipo: long
+    descripcion: Identificador del suministro (punto de medición).
+  - nombre: codigo_cliente
+    tipo: string
+    descripcion: Código comercial del cliente libre (nulo para clientes regulados).
+  - nombre: segmento
+    tipo: string
+    descripcion: 'Segmento comercial: CLIENTE_LIBRE o REGULADO_MAXIMETRO.'
+  - nombre: tarifa
+    tipo: string
+    descripcion: Opción tarifaria del suministro.
+  - nombre: nivel_tension
+    tipo: string
+    descripcion: 'Nivel de tensión: AT, MT o BT.'
+  - nombre: periodo
+    tipo: date
+    descripcion: Mes de facturación (primer día del mes).
+  - nombre: demanda_max_kw
+    tipo: double
+    descripcion: Máxima demanda de 15 minutos del mes, en kW (base del cargo por potencia).
+  - nombre: fecha_hora_demanda_max
+    tipo: timestamp
+    descripcion: Inicio del intervalo de 15 min en que ocurrió la máxima demanda del mes.
+  - nombre: demanda_max_hp_kw
+    tipo: double
+    descripcion: Máxima demanda registrada dentro de hora punta (lunes a sábado 18:00-23:00), en kW.
+  - nombre: fecha_hora_demanda_max_hp
+    tipo: timestamp
+    descripcion: Inicio del intervalo de la máxima demanda en hora punta.
+  - nombre: pico_en_hora_punta
+    tipo: boolean
+    descripcion: TRUE si la máxima demanda del mes ocurrió en hora punta.
+  - nombre: energia_hp_kwh
+    tipo: double
+    descripcion: Energía del mes consumida en hora punta, en kWh.
+  - nombre: horas_punta_mes
+    tipo: int
+    descripcion: 'Horas de punta del mes: días de lunes a sábado x 5 horas.'
+  - nombre: demanda_media_hp_kw
+    tipo: double
+    descripcion: 'Demanda media en hora punta: energia_hp_kwh / horas_punta_mes, en kW.'
+  - nombre: factor_calificacion
+    tipo: double
+    descripcion: Cociente demanda_media_hp_kw / demanda_max_kw usado para calificar al usuario (>= 0.5 presente en punta).
+  - nombre: calificacion_estimada
+    tipo: string
+    descripcion: 'Calificación tarifaria estimada con la medición: PRESENTE_EN_PUNTA o FUERA_DE_PUNTA (solo opciones BT3, BT4, MT3, MT4; nulo si no aplica).'
+  - nombre: indica_califica
+    tipo: string
+    descripcion: Indicador de calificación declarado por la fuente (S = presente en punta, N = fuera de punta; interpretación a confirmar con el área comercial).
+  - nombre: posible_recalificacion
+    tipo: boolean
+    descripcion: 'TRUE si la calificación estimada difiere de la declarada: candidato a revisión tarifaria (riesgo de ingreso o reclamo).'
+  - nombre: ranking_demanda_tarifa
+    tipo: int
+    descripcion: Posición del suministro por máxima demanda dentro de su opción tarifaria en el mes (1 = mayor demanda).
+  - nombre: actualizado_at
+    tipo: timestamp
+    descripcion: Fecha y hora (UTC) en que Silver calculó el dato.
+  dp_alertas_maxima_demanda:
+  - nombre: suministro_id
+    tipo: long
+    descripcion: Identificador del suministro (punto de medición).
+  - nombre: segmento
+    tipo: string
+    descripcion: 'Segmento comercial: CLIENTE_LIBRE o REGULADO_MAXIMETRO.'
+  - nombre: tarifa
+    tipo: string
+    descripcion: Opción tarifaria del suministro.
+  - nombre: nivel_tension
+    tipo: string
+    descripcion: 'Nivel de tensión: AT, MT o BT.'
+  - nombre: periodo
+    tipo: date
+    descripcion: Mes de facturación (primer día del mes).
+  - nombre: fecha
+    tipo: date
+    descripcion: Día en que se registró el pico atípico.
+  - nombre: demanda_max_kw
+    tipo: double
+    descripcion: Máxima demanda de 15 minutos del día, en kW.
+  - nombre: hora_demanda_max
+    tipo: string
+    descripcion: Hora de inicio (HH:mm) del intervalo del pico.
+  - nombre: pico_en_hora_punta
+    tipo: boolean
+    descripcion: TRUE si el pico del día ocurrió en hora punta (lunes a sábado 18:00-23:00).
+  - nombre: mediana_diaria_mes_kw
+    tipo: double
+    descripcion: Mediana de las máximas demandas diarias del suministro en el mes, en kW (comportamiento típico).
+  - nombre: ratio_vs_mediana
+    tipo: double
+    descripcion: Cociente demanda_max_kw / mediana_diaria_mes_kw.
+  - nombre: es_maximo_del_mes
+    tipo: boolean
+    descripcion: TRUE si este pico es la máxima demanda del mes (el que define el cargo por potencia).
+  - nombre: severidad
+    tipo: string
+    descripcion: 'Severidad del pico atípico: BAJA (>= 1.5 veces la mediana), MEDIA (>= 2 veces), ALTA (>= 3 veces).'
+  - nombre: actualizado_at
+    tipo: timestamp
+    descripcion: Fecha y hora (UTC) en que Silver calculó el dato.
+  dp_curva_carga_segmento:
+  - nombre: periodo
+    tipo: date
+    descripcion: Mes de facturación (primer día del mes).
+  - nombre: segmento
+    tipo: string
+    descripcion: 'Segmento comercial: CLIENTE_LIBRE o REGULADO_MAXIMETRO.'
+  - nombre: tarifa
+    tipo: string
+    descripcion: Opción tarifaria.
+  - nombre: nivel_tension
+    tipo: string
+    descripcion: 'Nivel de tensión: AT, MT o BT.'
+  - nombre: tipo_dia
+    tipo: string
+    descripcion: 'Tipo de día: LABORABLE, SABADO o DOMINGO.'
+  - nombre: intervalo_dia
+    tipo: int
+    descripcion: Intervalo de 15 minutos del día (1 = 00:00-00:15 ... 96 = 23:45-24:00).
+  - nombre: hora_inicio
+    tipo: string
+    descripcion: Hora de inicio del intervalo en formato HH:mm.
+  - nombre: es_hora_punta
+    tipo: boolean
+    descripcion: TRUE si el intervalo pertenece a la hora punta regulada para ese tipo de día.
+  - nombre: suministros
+    tipo: int
+    descripcion: Cantidad de suministros con lectura en el intervalo.
+  - nombre: demanda_promedio_kw
+    tipo: double
+    descripcion: Demanda promedio por suministro en el intervalo, en kW.
+  - nombre: demanda_p95_kw
+    tipo: double
+    descripcion: Percentil 95 de la demanda por suministro en el intervalo, en kW.
+  - nombre: demanda_agregada_kw
+    tipo: double
+    descripcion: Demanda agregada promedio del segmento en el intervalo (suma de suministros por día, promediada), en kW.
+  - nombre: actualizado_at
+    tipo: timestamp
+    descripcion: Fecha y hora (UTC) de la última actualización de las lecturas en Silver.

@@ -1,0 +1,161 @@
+# Contrato de datos · Data Product 3 · Salud de la Telemetría de Medidores
+# Lo valida automáticamente la tarea `gobierno_calidad` del workflow en cada ejecución.
+# La sección `esquema` se genera desde Unity Catalog (scripts/generar_contratos.py).
+contrato_version: 1.0.0
+data_product:
+  id: dp_salud_telemetria
+  nombre: Salud de la Telemetría de Medidores
+  descripcion: >-
+    Diagnóstico mensual de cada medidor (completitud de lecturas, huecos, días sin lectura y
+    días en cero) con estado, prioridad de atención y acción sugerida, más un resumen
+    ejecutivo por segmento.
+  problema_negocio: >-
+    Los medidores que dejan de comunicar o registran 0 kWh se detectan recién al facturar,
+    lo que obliga a estimar consumos, genera reclamos y deja energía sin facturar.
+dominio:
+  nombre: Operaciones - Medición y Telemedida
+  codigo: ops
+  owner: Jefatura de Medición y Telemedida (Luz del Sur)
+  equipo_responsable: Grupo 1 - AJREAR (equipo de datos del dominio)
+consumidores:
+  - rol: Jefatura de medición
+    uso: Seguimiento del indicador de telemetría OK por segmento (dp_salud_telemetria_resumen).
+  - rol: Cuadrillas de campo
+    uso: Lista priorizada de medidores a revisar (prioridad_atencion = 1).
+  - rol: Facturación
+    uso: Anticipar suministros que requerirán consumo estimado.
+fuentes:
+  - g1_catalog.silver.consumo_diario_suministro
+  - g1_catalog.silver.dim_suministro
+salida:
+  catalogo: g1_catalog
+  esquema: gold
+  vistas:
+    - dp_salud_telemetria_suministro
+    - dp_salud_telemetria_resumen
+slo:
+  frecuencia_actualizacion: Semanal (lunes) o al llegar nuevos archivos a la zona Raw
+  frescura_max_horas: 192
+  completitud_min_pct: 95
+  disponibilidad: Consulta vía SQL Warehouse serverless y Catalog Explorer
+acceso:
+  clasificacion: Confidencial - uso interno
+  grupo_reader: g1_ops_telemetria_reader
+  grupo_writer: g1_ops_telemetria_writer
+  grupo_admin: g1_ops_telemetria_admin
+etiquetas:
+  dominio: operaciones_medicion
+  data_product: salud_telemetria
+  clasificacion: confidencial
+  capa: gold
+expectativas:
+  dp_salud_telemetria_suministro:
+    no_nulos: [suministro_id, segmento, periodo, intervalos_esperados, completitud_pct, estado_telemetria, prioridad_atencion]
+    unicos:
+      - [segmento, suministro_id, periodo]
+    rangos:
+      completitud_pct: {min: 0, max: 100}
+      prioridad_atencion: {min: 1, max: 3}
+    valores_permitidos:
+      estado_telemetria: [SIN_COMUNICACION, SIN_CONSUMO_REGISTRADO, INTERMITENTE, CEROS_FRECUENTES, OK]
+  dp_salud_telemetria_resumen:
+    no_nulos: [periodo, segmento, estado_telemetria, suministros]
+    unicos:
+      - [periodo, segmento, estado_telemetria]
+    rangos:
+      pct_suministros: {min: 0, max: 100}
+# --- Generado desde Unity Catalog (scripts/generar_contratos.py): no editar a mano ---
+esquema:
+  dp_salud_telemetria_suministro:
+  - nombre: suministro_id
+    tipo: long
+    descripcion: Identificador del suministro (punto de medición).
+  - nombre: codigo_cliente
+    tipo: string
+    descripcion: Código comercial del cliente libre (nulo para clientes regulados).
+  - nombre: segmento
+    tipo: string
+    descripcion: 'Segmento comercial: CLIENTE_LIBRE o REGULADO_MAXIMETRO.'
+  - nombre: tarifa
+    tipo: string
+    descripcion: Opción tarifaria del suministro.
+  - nombre: nivel_tension
+    tipo: string
+    descripcion: 'Nivel de tensión: AT, MT o BT.'
+  - nombre: sector_tipico
+    tipo: int
+    descripcion: Sector típico de distribución (1, 2 o 3).
+  - nombre: periodo
+    tipo: date
+    descripcion: Mes evaluado (primer día del mes).
+  - nombre: intervalos_esperados
+    tipo: int
+    descripcion: Intervalos de 15 min esperados en el mes (días del mes x 96).
+  - nombre: intervalos_reportados
+    tipo: int
+    descripcion: Intervalos de 15 min con lectura válida en el mes.
+  - nombre: intervalos_faltantes
+    tipo: int
+    descripcion: Intervalos esperados sin lectura (huecos de comunicación).
+  - nombre: completitud_pct
+    tipo: decimal
+    descripcion: Porcentaje de intervalos reportados sobre los esperados.
+  - nombre: dias_sin_lectura
+    tipo: int
+    descripcion: Días del mes sin ninguna lectura del medidor.
+  - nombre: dias_incompletos
+    tipo: int
+    descripcion: Días con lectura pero con menos de 96 intervalos.
+  - nombre: dias_todo_cero
+    tipo: int
+    descripcion: Días en que todas las lecturas fueron 0 kWh.
+  - nombre: pct_intervalos_cero
+    tipo: decimal
+    descripcion: Porcentaje de intervalos reportados con 0 kWh.
+  - nombre: energia_mes_kwh
+    tipo: double
+    descripcion: Energía registrada en el mes, en kWh (para dimensionar el impacto en facturación).
+  - nombre: ultima_lectura_ts
+    tipo: timestamp
+    descripcion: Inicio del último intervalo leído del suministro (histórico).
+  - nombre: estado_telemetria
+    tipo: string
+    descripcion: 'Diagnóstico: SIN_COMUNICACION (completitud < 50 %), SIN_CONSUMO_REGISTRADO (todas las lecturas en 0), INTERMITENTE (completitud < 98 %), CEROS_FRECUENTES (>= 50 % de intervalos en 0) u
+      OK.'
+  - nombre: prioridad_atencion
+    tipo: int
+    descripcion: 'Prioridad para la cuadrilla de medición: 1 = alta, 2 = media, 3 = sin acción.'
+  - nombre: accion_sugerida
+    tipo: string
+    descripcion: Acción operativa sugerida según el diagnóstico.
+  - nombre: actualizado_at
+    tipo: timestamp
+    descripcion: Fecha y hora (UTC) en que Silver calculó el dato.
+  dp_salud_telemetria_resumen:
+  - nombre: periodo
+    tipo: date
+    descripcion: Mes evaluado (primer día del mes).
+  - nombre: segmento
+    tipo: string
+    descripcion: 'Segmento comercial: CLIENTE_LIBRE o REGULADO_MAXIMETRO.'
+  - nombre: estado_telemetria
+    tipo: string
+    descripcion: Diagnóstico de telemetría (SIN_COMUNICACION, SIN_CONSUMO_REGISTRADO, INTERMITENTE, CEROS_FRECUENTES, OK).
+  - nombre: suministros
+    tipo: int
+    descripcion: Cantidad de suministros en el estado.
+  - nombre: pct_suministros
+    tipo: decimal
+    descripcion: Porcentaje de suministros del segmento y mes en el estado.
+  - nombre: completitud_promedio_pct
+    tipo: decimal
+    descripcion: Completitud promedio de lecturas de los suministros en el estado.
+  - nombre: intervalos_faltantes
+    tipo: long
+    descripcion: Total de intervalos de 15 min sin lectura en el estado.
+  - nombre: energia_mes_kwh
+    tipo: double
+    descripcion: Energía registrada en el mes por los suministros del estado, en kWh.
+  - nombre: actualizado_at
+    tipo: timestamp
+    descripcion: Fecha y hora (UTC) de la última actualización del dato en Silver.

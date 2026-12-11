@@ -1,0 +1,93 @@
+# =============================================================================
+# Workflow Medallion G1: Raw (ADLS) -> Bronze -> Silver -> Gold -> Gobierno
+# Cómputo: serverless (dev). En prod el target agrega un job cluster dedicado
+# (ver databricks.yml -> targets.prod.resources).
+# =============================================================================
+resources:
+  jobs:
+    lds_medallion:
+      name: g1_lds_medallion_${bundle.target}
+      description: >-
+        Pipeline Medallion del Grupo 1 para las mediciones de 15 minutos de Clientes Libres
+        y Maxímetros (Luz del Sur). Ingiere los CSV de la zona Raw (fecha_carga) a Bronze,
+        tipa, valida, deduplica y conforma en Silver, publica 3 Data Products como vistas
+        documentadas en Gold y valida gobierno (COMMENTs, contratos y calidad).
+      tags:
+        proyecto: cdia-v4-de-proyecto-integrador
+        grupo: g1
+        arquitectura: medallion
+        aidevkit_project: ai-dev-kit
+      max_concurrent_runs: 1
+      timeout_seconds: 7200
+      performance_target: ${var.performance_target}
+      queue:
+        enabled: true
+
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: bronze_schema
+          default: ${var.bronze_schema}
+        - name: silver_schema
+          default: ${var.silver_schema}
+        - name: gold_schema
+          default: ${var.gold_schema}
+        - name: storage_root
+          default: ${var.storage_root}
+        - name: fecha_carga
+          default: ${var.fecha_carga}
+        - name: archivo_clientes_libres
+          default: ${var.archivo_clientes_libres}
+        - name: archivo_maximetros
+          default: ${var.archivo_maximetros}
+        - name: run_id
+          default: "{{job.run_id}}"
+
+      tasks:
+        # 0) Catálogo y esquemas (idempotente) + tablas de soporte de calidad
+        - task_key: setup_catalogo
+          notebook_task:
+            notebook_path: ../src/notebooks/00_setup_catalogo.py
+
+        # 1) Bronze: una tarea por fuente, en paralelo
+        - task_key: bronze_clientes_libres
+          depends_on:
+            - task_key: setup_catalogo
+          max_retries: 1
+          min_retry_interval_millis: 60000
+          notebook_task:
+            notebook_path: ../src/notebooks/01_bronze_ingesta.py
+            base_parameters:
+              fuente: clientes_libres
+
+        - task_key: bronze_maximetros
+          depends_on:
+            - task_key: setup_catalogo
+          max_retries: 1
+          min_retry_interval_millis: 60000
+          notebook_task:
+            notebook_path: ../src/notebooks/01_bronze_ingesta.py
+            base_parameters:
+              fuente: maximetros
+
+        # 2) Silver: limpieza, tipado, cuarentena, deduplicación y MERGE incremental
+        - task_key: silver_transformacion
+          depends_on:
+            - task_key: bronze_clientes_libres
+            - task_key: bronze_maximetros
+          notebook_task:
+            notebook_path: ../src/notebooks/02_silver_transformacion.py
+
+        # 3) Gold: vistas documentadas de los 3 Data Products
+        - task_key: gold_data_products
+          depends_on:
+            - task_key: silver_transformacion
+          notebook_task:
+            notebook_path: ../src/notebooks/03_gold_data_products.py
+
+        # 4) Gobierno computacional: COMMENTs al 100 %, Gold solo vistas, contratos y calidad
+        - task_key: gobierno_calidad
+          depends_on:
+            - task_key: gold_data_products
+          notebook_task:
+            notebook_path: ../src/notebooks/04_gobierno_calidad.py

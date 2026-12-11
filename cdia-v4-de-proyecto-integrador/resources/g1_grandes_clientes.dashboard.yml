@@ -1,0 +1,13 @@
+# =============================================================================
+# Tablero AI/BI "Grandes clientes" sobre las vistas Gold de los 3 Data Products.
+# Las consultas usan nombres de vista sin catálogo/esquema: el bundle los completa
+# con dataset_catalog / dataset_schema, así el mismo JSON sirve en dev y prod.
+# =============================================================================
+resources:
+  dashboards:
+    grandes_clientes:
+      display_name: G1 · Grandes clientes Luz del Sur
+      file_path: ../src/dashboards/g1_grandes_clientes.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      dataset_catalog: ${var.catalog}
+      dataset_schema: ${var.gold_schema}

@@ -1,0 +1,52 @@
+# --- Databricks Asset Bundles ---
+.databricks/
+.bundle/
+*.databrickscfg
+.databrickscfg
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+.ipynb_checkpoints/
+
+# --- Entornos virtuales ---
+.venv/
+venv/
+env/
+
+# --- Credenciales y secretos (nunca al repositorio) ---
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+credentials*.json
+secrets*.json
+*.secret
+token*.txt
+
+# --- Datos locales (la data vive en ADLS Gen2, no en Git) ---
+data/
+*.csv
+*.parquet
+
+# --- Editor / SO ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.pptx
+~$*.docx
+
+# --- Claude Code (configuración local) ---
+.claude/settings.local.json
+
+# --- Temporales de PowerPoint / renders de revisión ---
+presentation/_build/

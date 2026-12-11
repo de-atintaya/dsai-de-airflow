@@ -1,0 +1,125 @@
+# =============================================================================
+# Databricks Asset Bundle - Proyecto Integrador G1 (CDIA v4 - Ingeniería de Datos)
+# Data Products de medición eléctrica (Clientes Libres + Maxímetros) sobre
+# arquitectura Medallion en Unity Catalog (g1_catalog: bronze -> silver -> gold).
+# =============================================================================
+bundle:
+  name: g1_lds_medallion
+
+include:
+  - resources/*.yml
+
+# Carpetas que viven en Git pero no se sincronizan al workspace (no las ejecuta el job).
+sync:
+  exclude:
+    - presentation/**
+    - scripts/**
+    - tests/**
+    - docs/**
+
+variables:
+  catalog:
+    description: Catálogo de Unity Catalog del Grupo 1.
+    default: g1_catalog
+  bronze_schema:
+    description: Esquema Bronze (ingesta cruda con metadatos de carga).
+    default: bronze
+  silver_schema:
+    description: Esquema Silver (datos tipados, limpios, conformados y deduplicados).
+    default: silver
+  gold_schema:
+    description: Esquema Gold (solo vistas de consumo de los Data Products).
+    default: gold
+  storage_root:
+    description: Raíz ADLS Gen2 (zona Raw) donde Airflow deposita los CSV por fecha_carga.
+    default: abfss://datalake@stmcdiade.dfs.core.windows.net/raw/airflow/G1/mediciones
+  fecha_carga:
+    description: Partición fecha_carga=YYYY-MM-DD a procesar, o "latest" para tomar la más reciente.
+    default: "2026-12-07"
+  archivo_clientes_libres:
+    description: Nombre del CSV de Clientes Libres dentro de la partición fecha_carga.
+    default: "202503 Clientes Libres LDS.csv"
+  archivo_maximetros:
+    description: Nombre del CSV de Maxímetros dentro de la partición fecha_carga.
+    default: "202503 maximetros LDS_lote_0.csv"
+  performance_target:
+    description: Modo de rendimiento serverless del job (STANDARD o PERFORMANCE_OPTIMIZED).
+    default: STANDARD
+  warehouse_id:
+    description: SQL Warehouse serverless que ejecuta las consultas del tablero AI/BI.
+    lookup:
+      warehouse: Serverless Starter Warehouse
+
+targets:
+  # ---------------------------------------------------------------------------
+  # dev: despliegue personal (prefijo [dev usuario]) sobre cómputo serverless.
+  # Las ejecuciones de dev las espera una persona, por eso PERFORMANCE_OPTIMIZED.
+  # ---------------------------------------------------------------------------
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-7405606514929835.15.azuredatabricks.net
+    variables:
+      performance_target: PERFORMANCE_OPTIMIZED
+
+  # ---------------------------------------------------------------------------
+  # prod: job compartido con job cluster dedicado (definido en el recurso),
+  # disparado por la llegada de nuevos archivos que deja Airflow en Raw.
+  # ---------------------------------------------------------------------------
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-7405606514929835.15.azuredatabricks.net
+      # Carpeta restringida (no /Workspace/Shared, que es escribible por todos los usuarios).
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      fecha_carga: latest
+    run_as:
+      user_name: ${workspace.current_user.userName}
+    permissions:
+      - level: CAN_MANAGE
+        user_name: ${workspace.current_user.userName}
+      - level: CAN_VIEW
+        group_name: utec-de
+    resources:
+      jobs:
+        lds_medallion:
+          # Disparo por evento: el job corre cuando Airflow deja archivos nuevos en Raw.
+          trigger:
+            pause_status: UNPAUSED
+            file_arrival:
+              url: ${var.storage_root}/
+              min_time_between_triggers_seconds: 3600
+              wait_after_last_change_seconds: 900
+          email_notifications:
+            on_failure:
+              - ${workspace.current_user.userName}
+          # Job cluster dedicado (Unity Catalog, modo dedicado) compartido por todas las tareas.
+          job_clusters:
+            - job_cluster_key: medallion_cluster
+              new_cluster:
+                spark_version: 17.3.x-scala2.13
+                node_type_id: Standard_D4s_v3
+                data_security_mode: SINGLE_USER
+                autoscale:
+                  min_workers: 1
+                  max_workers: 4
+                spark_conf:
+                  spark.databricks.delta.optimizeWrite.enabled: "true"
+                custom_tags:
+                  proyecto: cdia-v4-de-proyecto-integrador
+                  grupo: g1
+          tasks:
+            - task_key: setup_catalogo
+              job_cluster_key: medallion_cluster
+            - task_key: bronze_clientes_libres
+              job_cluster_key: medallion_cluster
+            - task_key: bronze_maximetros
+              job_cluster_key: medallion_cluster
+            - task_key: silver_transformacion
+              job_cluster_key: medallion_cluster
+            - task_key: gold_data_products
+              job_cluster_key: medallion_cluster
+            - task_key: gobierno_calidad
+              job_cluster_key: medallion_cluster
