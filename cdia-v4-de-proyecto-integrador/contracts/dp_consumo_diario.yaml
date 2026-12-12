@@ -1,0 +1,199 @@
+# Contrato de datos · Data Product 1 · Consumo Diario de Clientes
+# Lo valida automáticamente la tarea `gobierno_calidad` del workflow en cada ejecución.
+# La sección `esquema` se genera desde Unity Catalog (scripts/generar_contratos.py).
+contrato_version: 1.0.0
+data_product:
+  id: dp_consumo_diario
+  nombre: Consumo Diario de Clientes
+  descripcion: >-
+    Consumo diario y mensual de energía por suministro (total, en punta y fuera de punta),
+    máxima demanda, factor de carga, completitud y alerta de variación frente al mismo día
+    de la semana. Une Clientes Libres y clientes regulados con maxímetro en un solo modelo.
+  problema_negocio: >-
+    No se cuenta con visibilidad diaria y oportuna del consumo de los clientes: el consumo se
+    conoce recién al cierre de la facturación mensual, cuando ya no es posible anticipar
+    reclamos, desvíos de consumo ni oportunidades comerciales.
+dominio:
+  nombre: Comercial - Grandes Clientes
+  codigo: cmc
+  owner: Jefatura de Grandes Clientes (Luz del Sur)
+  equipo_responsable: Grupo 1 - AJREAR (equipo de datos del dominio)
+consumidores:
+  - rol: Ejecutivos de grandes clientes (Key Account Managers)
+    uso: Seguimiento diario del consumo de su cartera y contacto proactivo ante alertas ALTA.
+  - rol: Facturación
+    uso: Conciliar la energía mensual medida antes del cierre y reducir consumos estimados.
+  - rol: Atención al cliente
+    uso: Responder consultas y reclamos con el perfil diario del suministro.
+fuentes:
+  - g1_catalog.silver.consumo_diario_suministro
+  - g1_catalog.silver.dim_suministro
+salida:
+  catalogo: g1_catalog
+  esquema: gold
+  vistas:
+    - dp_consumo_diario_suministro
+    - dp_consumo_mensual_suministro
+slo:
+  frecuencia_actualizacion: Semanal (lunes) o al llegar nuevos archivos a la zona Raw
+  frescura_max_horas: 192
+  completitud_min_pct: 95
+  disponibilidad: Consulta vía SQL Warehouse serverless y Catalog Explorer
+acceso:
+  clasificacion: Confidencial - uso interno
+  grupo_reader: g1_cmc_consumo_reader
+  grupo_writer: g1_cmc_consumo_writer
+  grupo_admin: g1_cmc_consumo_admin
+etiquetas:
+  dominio: comercial_grandes_clientes
+  data_product: consumo_diario
+  clasificacion: confidencial
+  capa: gold
+expectativas:
+  dp_consumo_diario_suministro:
+    no_nulos: [suministro_id, segmento, periodo, fecha, energia_kwh, demanda_max_kw, intervalos_reportados]
+    unicos:
+      - [segmento, suministro_id, fecha]
+    rangos:
+      energia_kwh: {min: 0}
+      completitud_pct: {min: 0, max: 100}
+      factor_carga: {min: 0, max: 1}
+    valores_permitidos:
+      segmento: [CLIENTE_LIBRE, REGULADO_MAXIMETRO]
+      alerta_consumo: [SIN_HISTORIA, NORMAL, MEDIA, ALTA, REACTIVACION]
+  dp_consumo_mensual_suministro:
+    no_nulos: [suministro_id, segmento, periodo, energia_kwh, demanda_max_kw]
+    unicos:
+      - [segmento, suministro_id, periodo]
+    rangos:
+      completitud_pct: {min: 0, max: 100}
+# --- Generado desde Unity Catalog (scripts/generar_contratos.py): no editar a mano ---
+esquema:
+  dp_consumo_diario_suministro:
+  - nombre: suministro_id
+    tipo: long
+    descripcion: Identificador del suministro (punto de medición).
+  - nombre: codigo_cliente
+    tipo: string
+    descripcion: Código comercial del cliente libre que agrupa suministros (nulo para clientes regulados).
+  - nombre: segmento
+    tipo: string
+    descripcion: 'Segmento comercial: CLIENTE_LIBRE o REGULADO_MAXIMETRO.'
+  - nombre: tarifa
+    tipo: string
+    descripcion: Opción tarifaria del suministro (ej. MT3, BT4, TD1).
+  - nombre: nivel_tension
+    tipo: string
+    descripcion: 'Nivel de tensión: AT, MT o BT.'
+  - nombre: sector_tipico
+    tipo: int
+    descripcion: Sector típico de distribución (1, 2 o 3).
+  - nombre: periodo
+    tipo: date
+    descripcion: Mes de facturación (primer día del mes).
+  - nombre: fecha
+    tipo: date
+    descripcion: Día operativo del consumo.
+  - nombre: tipo_dia
+    tipo: string
+    descripcion: 'Tipo de día: LABORABLE, SABADO o DOMINGO.'
+  - nombre: energia_kwh
+    tipo: double
+    descripcion: Energía activa consumida en el día, en kWh.
+  - nombre: energia_hp_kwh
+    tipo: double
+    descripcion: Energía consumida en hora punta (lunes a sábado 18:00-23:00), en kWh.
+  - nombre: energia_fhp_kwh
+    tipo: double
+    descripcion: Energía consumida fuera de hora punta, en kWh.
+  - nombre: pct_energia_hp
+    tipo: double
+    descripcion: Porcentaje de la energía del día consumida en hora punta.
+  - nombre: demanda_max_kw
+    tipo: double
+    descripcion: Máxima demanda de 15 minutos del día, en kW.
+  - nombre: hora_demanda_max
+    tipo: string
+    descripcion: Hora de inicio (HH:mm) del intervalo de máxima demanda del día.
+  - nombre: factor_carga
+    tipo: double
+    descripcion: Factor de carga del día (demanda media / demanda máxima, 0 a 1). Valores bajos indican consumo concentrado en picos.
+  - nombre: energia_ref_mismo_dia_kwh
+    tipo: double
+    descripcion: Energía promedio de hasta 4 mismos días de semana anteriores (referencia de comportamiento habitual), en kWh.
+  - nombre: variacion_vs_ref_pct
+    tipo: double
+    descripcion: Variación porcentual de la energía del día frente a la referencia del mismo día de semana.
+  - nombre: alerta_consumo
+    tipo: string
+    descripcion: 'Clasificación de la variación: SIN_HISTORIA (menos de 2 semanas previas), NORMAL (<25 %), MEDIA (25-50 %), ALTA (>=50 %), REACTIVACION (consumo tras días sin consumo).'
+  - nombre: intervalos_reportados
+    tipo: int
+    descripcion: Intervalos de 15 min con lectura válida en el día (de 96 posibles).
+  - nombre: completitud_pct
+    tipo: double
+    descripcion: Porcentaje de intervalos reportados sobre los 96 esperados del día.
+  - nombre: es_dia_completo
+    tipo: boolean
+    descripcion: TRUE si el día tiene las 96 lecturas de 15 minutos.
+  - nombre: actualizado_at
+    tipo: timestamp
+    descripcion: Fecha y hora (UTC) en que Silver calculó el dato (frescura del Data Product).
+  dp_consumo_mensual_suministro:
+  - nombre: suministro_id
+    tipo: long
+    descripcion: Identificador del suministro (punto de medición).
+  - nombre: codigo_cliente
+    tipo: string
+    descripcion: Código comercial del cliente libre que agrupa suministros (nulo para clientes regulados).
+  - nombre: segmento
+    tipo: string
+    descripcion: 'Segmento comercial: CLIENTE_LIBRE o REGULADO_MAXIMETRO.'
+  - nombre: tarifa
+    tipo: string
+    descripcion: Opción tarifaria del suministro.
+  - nombre: nivel_tension
+    tipo: string
+    descripcion: 'Nivel de tensión: AT, MT o BT.'
+  - nombre: sector_tipico
+    tipo: int
+    descripcion: Sector típico de distribución (1, 2 o 3).
+  - nombre: periodo
+    tipo: date
+    descripcion: Mes de facturación (primer día del mes).
+  - nombre: dias_con_lectura
+    tipo: int
+    descripcion: Días del mes con al menos una lectura válida.
+  - nombre: dias_completos
+    tipo: int
+    descripcion: Días del mes con las 96 lecturas de 15 minutos.
+  - nombre: energia_kwh
+    tipo: double
+    descripcion: Energía activa total del mes, en kWh.
+  - nombre: energia_hp_kwh
+    tipo: double
+    descripcion: Energía del mes consumida en hora punta, en kWh.
+  - nombre: energia_fhp_kwh
+    tipo: double
+    descripcion: Energía del mes consumida fuera de hora punta, en kWh.
+  - nombre: pct_energia_hp
+    tipo: double
+    descripcion: Porcentaje de la energía del mes consumida en hora punta.
+  - nombre: energia_promedio_diaria_kwh
+    tipo: double
+    descripcion: Energía promedio por día con lectura, en kWh.
+  - nombre: demanda_max_kw
+    tipo: double
+    descripcion: Máxima demanda de 15 minutos del mes, en kW.
+  - nombre: fecha_hora_demanda_max
+    tipo: timestamp
+    descripcion: Inicio del intervalo de máxima demanda del mes.
+  - nombre: factor_carga_mensual
+    tipo: double
+    descripcion: 'Factor de carga del mes: demanda media del mes / máxima demanda del mes.'
+  - nombre: completitud_pct
+    tipo: double
+    descripcion: Intervalos reportados sobre los esperados del mes (días del mes x 96), en porcentaje.
+  - nombre: actualizado_at
+    tipo: timestamp
+    descripcion: Fecha y hora (UTC) en que Silver calculó el dato.

@@ -1,0 +1,3128 @@
+{
+ "lecturas": [
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "lecturas": "3228960",
+   "suministros": "1085",
+   "desde": "2025-03-01",
+   "hasta": "2025-03-31"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "lecturas": "10723882",
+   "suministros": "3842",
+   "desde": "2025-03-01",
+   "hasta": "2025-03-31"
+  }
+ ],
+ "bronze": [
+  {
+   "fuente": "clientes_libres",
+   "filas": "3228960"
+  },
+  {
+   "fuente": "maximetros",
+   "filas": "10723882"
+  }
+ ],
+ "mensual": [
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "suministros": "1085",
+   "energia_gwh": "373.23",
+   "pct_energia_hp": "16.38",
+   "factor_carga_promedio": "0.517"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "suministros": "3842",
+   "energia_gwh": "29.98",
+   "pct_energia_hp": "17.58",
+   "factor_carga_promedio": "0.361"
+  }
+ ],
+ "alertas_consumo": [
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "alerta_consumo": "NORMAL",
+   "dias": "15658"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "alerta_consumo": "SIN_HISTORIA",
+   "dias": "15190"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "alerta_consumo": "MEDIA",
+   "dias": "1543"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "alerta_consumo": "ALTA",
+   "dias": "1244"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "alerta_consumo": "SIN_HISTORIA",
+   "dias": "52316"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "alerta_consumo": "NORMAL",
+   "dias": "51471"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "alerta_consumo": "MEDIA",
+   "dias": "4124"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "alerta_consumo": "ALTA",
+   "dias": "3885"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "alerta_consumo": "REACTIVACION",
+   "dias": "284"
+  }
+ ],
+ "alertas_por_dia": [
+  {
+   "fecha": "2025-03-01",
+   "alta": "0",
+   "media": "0"
+  },
+  {
+   "fecha": "2025-03-02",
+   "alta": "0",
+   "media": "0"
+  },
+  {
+   "fecha": "2025-03-03",
+   "alta": "0",
+   "media": "0"
+  },
+  {
+   "fecha": "2025-03-04",
+   "alta": "0",
+   "media": "0"
+  },
+  {
+   "fecha": "2025-03-05",
+   "alta": "0",
+   "media": "0"
+  },
+  {
+   "fecha": "2025-03-06",
+   "alta": "0",
+   "media": "0"
+  },
+  {
+   "fecha": "2025-03-07",
+   "alta": "0",
+   "media": "0"
+  },
+  {
+   "fecha": "2025-03-08",
+   "alta": "0",
+   "media": "0"
+  },
+  {
+   "fecha": "2025-03-09",
+   "alta": "0",
+   "media": "0"
+  },
+  {
+   "fecha": "2025-03-10",
+   "alta": "0",
+   "media": "0"
+  },
+  {
+   "fecha": "2025-03-11",
+   "alta": "0",
+   "media": "0"
+  },
+  {
+   "fecha": "2025-03-12",
+   "alta": "0",
+   "media": "0"
+  },
+  {
+   "fecha": "2025-03-13",
+   "alta": "0",
+   "media": "0"
+  },
+  {
+   "fecha": "2025-03-14",
+   "alta": "0",
+   "media": "0"
+  },
+  {
+   "fecha": "2025-03-15",
+   "alta": "298",
+   "media": "349"
+  },
+  {
+   "fecha": "2025-03-16",
+   "alta": "352",
+   "media": "394"
+  },
+  {
+   "fecha": "2025-03-17",
+   "alta": "251",
+   "media": "339"
+  },
+  {
+   "fecha": "2025-03-18",
+   "alta": "246",
+   "media": "303"
+  },
+  {
+   "fecha": "2025-03-19",
+   "alta": "247",
+   "media": "277"
+  },
+  {
+   "fecha": "2025-03-20",
+   "alta": "252",
+   "media": "324"
+  },
+  {
+   "fecha": "2025-03-21",
+   "alta": "271",
+   "media": "317"
+  },
+  {
+   "fecha": "2025-03-22",
+   "alta": "308",
+   "media": "365"
+  },
+  {
+   "fecha": "2025-03-23",
+   "alta": "373",
+   "media": "387"
+  },
+  {
+   "fecha": "2025-03-24",
+   "alta": "283",
+   "media": "286"
+  },
+  {
+   "fecha": "2025-03-25",
+   "alta": "381",
+   "media": "380"
+  },
+  {
+   "fecha": "2025-03-26",
+   "alta": "280",
+   "media": "287"
+  },
+  {
+   "fecha": "2025-03-27",
+   "alta": "297",
+   "media": "319"
+  },
+  {
+   "fecha": "2025-03-28",
+   "alta": "276",
+   "media": "313"
+  },
+  {
+   "fecha": "2025-03-29",
+   "alta": "326",
+   "media": "344"
+  },
+  {
+   "fecha": "2025-03-30",
+   "alta": "398",
+   "media": "380"
+  },
+  {
+   "fecha": "2025-03-31",
+   "alta": "290",
+   "media": "303"
+  }
+ ],
+ "prioridad_telemetria": [
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "prioridad_atencion": "1",
+   "suministros": "2"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "prioridad_atencion": "2",
+   "suministros": "1"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "prioridad_atencion": "3",
+   "suministros": "1082"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "prioridad_atencion": "1",
+   "suministros": "807"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "prioridad_atencion": "2",
+   "suministros": "374"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "prioridad_atencion": "3",
+   "suministros": "2661"
+  }
+ ],
+ "calificacion": [
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "tarifa": "BT1",
+   "suministros": "5",
+   "calificables": "0",
+   "presente_en_punta": "0",
+   "posible_recalificacion": "0",
+   "pico_en_hora_punta": "0"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "tarifa": "MT1",
+   "suministros": "322",
+   "calificables": "0",
+   "presente_en_punta": "0",
+   "posible_recalificacion": "0",
+   "pico_en_hora_punta": "44"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "tarifa": "TD1",
+   "suministros": "758",
+   "calificables": "0",
+   "presente_en_punta": "0",
+   "posible_recalificacion": "0",
+   "pico_en_hora_punta": "83"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "tarifa": "BT2",
+   "suministros": "316",
+   "calificables": "0",
+   "presente_en_punta": "0",
+   "posible_recalificacion": "0",
+   "pico_en_hora_punta": "110"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "tarifa": "BT3",
+   "suministros": "1405",
+   "calificables": "1162",
+   "presente_en_punta": "351",
+   "posible_recalificacion": "62",
+   "pico_en_hora_punta": "533"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "tarifa": "BT4",
+   "suministros": "1600",
+   "calificables": "1361",
+   "presente_en_punta": "449",
+   "posible_recalificacion": "88",
+   "pico_en_hora_punta": "569"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "tarifa": "BT5A",
+   "suministros": "91",
+   "calificables": "0",
+   "presente_en_punta": "0",
+   "posible_recalificacion": "0",
+   "pico_en_hora_punta": "22"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "tarifa": "MT2",
+   "suministros": "44",
+   "calificables": "0",
+   "presente_en_punta": "0",
+   "posible_recalificacion": "0",
+   "pico_en_hora_punta": "7"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "tarifa": "MT3",
+   "suministros": "280",
+   "calificables": "279",
+   "presente_en_punta": "104",
+   "posible_recalificacion": "17",
+   "pico_en_hora_punta": "57"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "tarifa": "MT4",
+   "suministros": "106",
+   "calificables": "106",
+   "presente_en_punta": "35",
+   "posible_recalificacion": "10",
+   "pico_en_hora_punta": "32"
+  }
+ ],
+ "alertas_demanda": [
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "severidad": "ALTA",
+   "picos": "143",
+   "suministros": "20",
+   "definen_maximo_mes": "20"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "severidad": "BAJA",
+   "picos": "298",
+   "suministros": "87",
+   "definen_maximo_mes": "60"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "severidad": "MEDIA",
+   "picos": "167",
+   "suministros": "39",
+   "definen_maximo_mes": "29"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "severidad": "ALTA",
+   "picos": "368",
+   "suministros": "98",
+   "definen_maximo_mes": "98"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "severidad": "BAJA",
+   "picos": "1192",
+   "suministros": "442",
+   "definen_maximo_mes": "336"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "severidad": "MEDIA",
+   "picos": "431",
+   "suministros": "170",
+   "definen_maximo_mes": "138"
+  }
+ ],
+ "telemetria": [
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "estado_telemetria": "OK",
+   "suministros": "1082",
+   "pct_suministros": "99.72",
+   "completitud_promedio_pct": "100.00",
+   "intervalos_faltantes": "0",
+   "energia_mwh": "373221.1"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "estado_telemetria": "SIN_CONSUMO_REGISTRADO",
+   "suministros": "2",
+   "pct_suministros": "0.18",
+   "completitud_promedio_pct": "100.00",
+   "intervalos_faltantes": "0",
+   "energia_mwh": "0.0"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "estado_telemetria": "CEROS_FRECUENTES",
+   "suministros": "1",
+   "pct_suministros": "0.09",
+   "completitud_promedio_pct": "100.00",
+   "intervalos_faltantes": "0",
+   "energia_mwh": "5.7"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "estado_telemetria": "OK",
+   "suministros": "2661",
+   "pct_suministros": "69.26",
+   "completitud_promedio_pct": "99.86",
+   "intervalos_faltantes": "10754",
+   "energia_mwh": "28210.7"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "estado_telemetria": "SIN_CONSUMO_REGISTRADO",
+   "suministros": "540",
+   "pct_suministros": "14.06",
+   "completitud_promedio_pct": "97.66",
+   "intervalos_faltantes": "37595",
+   "energia_mwh": "0.0"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "estado_telemetria": "SIN_COMUNICACION",
+   "suministros": "267",
+   "pct_suministros": "6.95",
+   "completitud_promedio_pct": "26.88",
+   "intervalos_faltantes": "581010",
+   "energia_mwh": "560.9"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "estado_telemetria": "CEROS_FRECUENTES",
+   "suministros": "241",
+   "pct_suministros": "6.27",
+   "completitud_promedio_pct": "99.87",
+   "intervalos_faltantes": "959",
+   "energia_mwh": "86.2"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "estado_telemetria": "INTERMITENTE",
+   "suministros": "133",
+   "pct_suministros": "3.46",
+   "completitud_promedio_pct": "79.89",
+   "intervalos_faltantes": "79592",
+   "energia_mwh": "1121.0"
+  }
+ ],
+ "curva_laborable": [
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "1",
+   "hora": "00:00",
+   "hora_punta": "false",
+   "demanda_mw": "448.14"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "2",
+   "hora": "00:15",
+   "hora_punta": "false",
+   "demanda_mw": "448.64"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "3",
+   "hora": "00:30",
+   "hora_punta": "false",
+   "demanda_mw": "447.76"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "4",
+   "hora": "00:45",
+   "hora_punta": "false",
+   "demanda_mw": "446.51"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "5",
+   "hora": "01:00",
+   "hora_punta": "false",
+   "demanda_mw": "445.15"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "6",
+   "hora": "01:15",
+   "hora_punta": "false",
+   "demanda_mw": "443.53"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "7",
+   "hora": "01:30",
+   "hora_punta": "false",
+   "demanda_mw": "442.5"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "8",
+   "hora": "01:45",
+   "hora_punta": "false",
+   "demanda_mw": "441.8"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "9",
+   "hora": "02:00",
+   "hora_punta": "false",
+   "demanda_mw": "440.8"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "10",
+   "hora": "02:15",
+   "hora_punta": "false",
+   "demanda_mw": "440.2"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "11",
+   "hora": "02:30",
+   "hora_punta": "false",
+   "demanda_mw": "441.7"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "12",
+   "hora": "02:45",
+   "hora_punta": "false",
+   "demanda_mw": "442.02"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "13",
+   "hora": "03:00",
+   "hora_punta": "false",
+   "demanda_mw": "442.14"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "14",
+   "hora": "03:15",
+   "hora_punta": "false",
+   "demanda_mw": "441.74"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "15",
+   "hora": "03:30",
+   "hora_punta": "false",
+   "demanda_mw": "441.39"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "16",
+   "hora": "03:45",
+   "hora_punta": "false",
+   "demanda_mw": "440.89"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "17",
+   "hora": "04:00",
+   "hora_punta": "false",
+   "demanda_mw": "441.21"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "18",
+   "hora": "04:15",
+   "hora_punta": "false",
+   "demanda_mw": "441.34"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "19",
+   "hora": "04:30",
+   "hora_punta": "false",
+   "demanda_mw": "442.33"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "20",
+   "hora": "04:45",
+   "hora_punta": "false",
+   "demanda_mw": "443.13"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "21",
+   "hora": "05:00",
+   "hora_punta": "false",
+   "demanda_mw": "444.88"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "22",
+   "hora": "05:15",
+   "hora_punta": "false",
+   "demanda_mw": "445.72"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "23",
+   "hora": "05:30",
+   "hora_punta": "false",
+   "demanda_mw": "447.59"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "24",
+   "hora": "05:45",
+   "hora_punta": "false",
+   "demanda_mw": "450.16"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "25",
+   "hora": "06:00",
+   "hora_punta": "false",
+   "demanda_mw": "457.53"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "26",
+   "hora": "06:15",
+   "hora_punta": "false",
+   "demanda_mw": "464.6"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "27",
+   "hora": "06:30",
+   "hora_punta": "false",
+   "demanda_mw": "470.74"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "28",
+   "hora": "06:45",
+   "hora_punta": "false",
+   "demanda_mw": "477.8"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "29",
+   "hora": "07:00",
+   "hora_punta": "false",
+   "demanda_mw": "494.74"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "30",
+   "hora": "07:15",
+   "hora_punta": "false",
+   "demanda_mw": "511.15"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "31",
+   "hora": "07:30",
+   "hora_punta": "false",
+   "demanda_mw": "525.4"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "32",
+   "hora": "07:45",
+   "hora_punta": "false",
+   "demanda_mw": "536.98"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "33",
+   "hora": "08:00",
+   "hora_punta": "false",
+   "demanda_mw": "549.63"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "34",
+   "hora": "08:15",
+   "hora_punta": "false",
+   "demanda_mw": "562.23"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "35",
+   "hora": "08:30",
+   "hora_punta": "false",
+   "demanda_mw": "572.07"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "36",
+   "hora": "08:45",
+   "hora_punta": "false",
+   "demanda_mw": "579.58"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "37",
+   "hora": "09:00",
+   "hora_punta": "false",
+   "demanda_mw": "587.34"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "38",
+   "hora": "09:15",
+   "hora_punta": "false",
+   "demanda_mw": "593.73"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "39",
+   "hora": "09:30",
+   "hora_punta": "false",
+   "demanda_mw": "598.6"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "40",
+   "hora": "09:45",
+   "hora_punta": "false",
+   "demanda_mw": "603.27"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "41",
+   "hora": "10:00",
+   "hora_punta": "false",
+   "demanda_mw": "610.34"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "42",
+   "hora": "10:15",
+   "hora_punta": "false",
+   "demanda_mw": "613.18"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "43",
+   "hora": "10:30",
+   "hora_punta": "false",
+   "demanda_mw": "617.49"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "44",
+   "hora": "10:45",
+   "hora_punta": "false",
+   "demanda_mw": "621.94"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "45",
+   "hora": "11:00",
+   "hora_punta": "false",
+   "demanda_mw": "624.99"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "46",
+   "hora": "11:15",
+   "hora_punta": "false",
+   "demanda_mw": "626.26"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "47",
+   "hora": "11:30",
+   "hora_punta": "false",
+   "demanda_mw": "626.32"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "48",
+   "hora": "11:45",
+   "hora_punta": "false",
+   "demanda_mw": "623.5"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "49",
+   "hora": "12:00",
+   "hora_punta": "false",
+   "demanda_mw": "616.64"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "50",
+   "hora": "12:15",
+   "hora_punta": "false",
+   "demanda_mw": "614.08"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "51",
+   "hora": "12:30",
+   "hora_punta": "false",
+   "demanda_mw": "612.17"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "52",
+   "hora": "12:45",
+   "hora_punta": "false",
+   "demanda_mw": "610.01"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "53",
+   "hora": "13:00",
+   "hora_punta": "false",
+   "demanda_mw": "611.54"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "54",
+   "hora": "13:15",
+   "hora_punta": "false",
+   "demanda_mw": "613.95"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "55",
+   "hora": "13:30",
+   "hora_punta": "false",
+   "demanda_mw": "616.61"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "56",
+   "hora": "13:45",
+   "hora_punta": "false",
+   "demanda_mw": "622.0"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "57",
+   "hora": "14:00",
+   "hora_punta": "false",
+   "demanda_mw": "626.36"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "58",
+   "hora": "14:15",
+   "hora_punta": "false",
+   "demanda_mw": "629.85"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "59",
+   "hora": "14:30",
+   "hora_punta": "false",
+   "demanda_mw": "630.16"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "60",
+   "hora": "14:45",
+   "hora_punta": "false",
+   "demanda_mw": "630.06"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "61",
+   "hora": "15:00",
+   "hora_punta": "false",
+   "demanda_mw": "627.29"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "62",
+   "hora": "15:15",
+   "hora_punta": "false",
+   "demanda_mw": "625.96"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "63",
+   "hora": "15:30",
+   "hora_punta": "false",
+   "demanda_mw": "625.83"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "64",
+   "hora": "15:45",
+   "hora_punta": "false",
+   "demanda_mw": "623.75"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "65",
+   "hora": "16:00",
+   "hora_punta": "false",
+   "demanda_mw": "620.76"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "66",
+   "hora": "16:15",
+   "hora_punta": "false",
+   "demanda_mw": "616.64"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "67",
+   "hora": "16:30",
+   "hora_punta": "false",
+   "demanda_mw": "598.72"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "68",
+   "hora": "16:45",
+   "hora_punta": "false",
+   "demanda_mw": "571.59"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "69",
+   "hora": "17:00",
+   "hora_punta": "false",
+   "demanda_mw": "557.2"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "70",
+   "hora": "17:15",
+   "hora_punta": "false",
+   "demanda_mw": "549.41"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "71",
+   "hora": "17:30",
+   "hora_punta": "false",
+   "demanda_mw": "542.11"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "72",
+   "hora": "17:45",
+   "hora_punta": "false",
+   "demanda_mw": "531.11"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "73",
+   "hora": "18:00",
+   "hora_punta": "true",
+   "demanda_mw": "513.73"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "74",
+   "hora": "18:15",
+   "hora_punta": "true",
+   "demanda_mw": "505.24"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "75",
+   "hora": "18:30",
+   "hora_punta": "true",
+   "demanda_mw": "494.88"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "76",
+   "hora": "18:45",
+   "hora_punta": "true",
+   "demanda_mw": "482.97"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "77",
+   "hora": "19:00",
+   "hora_punta": "true",
+   "demanda_mw": "472.92"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "78",
+   "hora": "19:15",
+   "hora_punta": "true",
+   "demanda_mw": "470.35"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "79",
+   "hora": "19:30",
+   "hora_punta": "true",
+   "demanda_mw": "468.96"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "80",
+   "hora": "19:45",
+   "hora_punta": "true",
+   "demanda_mw": "468.06"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "81",
+   "hora": "20:00",
+   "hora_punta": "true",
+   "demanda_mw": "466.0"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "82",
+   "hora": "20:15",
+   "hora_punta": "true",
+   "demanda_mw": "466.58"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "83",
+   "hora": "20:30",
+   "hora_punta": "true",
+   "demanda_mw": "469.38"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "84",
+   "hora": "20:45",
+   "hora_punta": "true",
+   "demanda_mw": "466.79"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "85",
+   "hora": "21:00",
+   "hora_punta": "true",
+   "demanda_mw": "463.34"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "86",
+   "hora": "21:15",
+   "hora_punta": "true",
+   "demanda_mw": "461.76"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "87",
+   "hora": "21:30",
+   "hora_punta": "true",
+   "demanda_mw": "464.61"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "88",
+   "hora": "21:45",
+   "hora_punta": "true",
+   "demanda_mw": "461.84"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "89",
+   "hora": "22:00",
+   "hora_punta": "true",
+   "demanda_mw": "470.08"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "90",
+   "hora": "22:15",
+   "hora_punta": "true",
+   "demanda_mw": "489.3"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "91",
+   "hora": "22:30",
+   "hora_punta": "true",
+   "demanda_mw": "489.24"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "92",
+   "hora": "22:45",
+   "hora_punta": "true",
+   "demanda_mw": "485.67"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "93",
+   "hora": "23:00",
+   "hora_punta": "false",
+   "demanda_mw": "479.43"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "94",
+   "hora": "23:15",
+   "hora_punta": "false",
+   "demanda_mw": "478.32"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "95",
+   "hora": "23:30",
+   "hora_punta": "false",
+   "demanda_mw": "476.31"
+  },
+  {
+   "segmento": "CLIENTE_LIBRE",
+   "intervalo_dia": "96",
+   "hora": "23:45",
+   "hora_punta": "false",
+   "demanda_mw": "473.03"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "1",
+   "hora": "00:00",
+   "hora_punta": "false",
+   "demanda_mw": "29.42"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "2",
+   "hora": "00:15",
+   "hora_punta": "false",
+   "demanda_mw": "28.92"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "3",
+   "hora": "00:30",
+   "hora_punta": "false",
+   "demanda_mw": "28.57"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "4",
+   "hora": "00:45",
+   "hora_punta": "false",
+   "demanda_mw": "28.2"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "5",
+   "hora": "01:00",
+   "hora_punta": "false",
+   "demanda_mw": "27.79"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "6",
+   "hora": "01:15",
+   "hora_punta": "false",
+   "demanda_mw": "27.39"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "7",
+   "hora": "01:30",
+   "hora_punta": "false",
+   "demanda_mw": "27.06"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "8",
+   "hora": "01:45",
+   "hora_punta": "false",
+   "demanda_mw": "26.77"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "9",
+   "hora": "02:00",
+   "hora_punta": "false",
+   "demanda_mw": "26.49"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "10",
+   "hora": "02:15",
+   "hora_punta": "false",
+   "demanda_mw": "26.29"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "11",
+   "hora": "02:30",
+   "hora_punta": "false",
+   "demanda_mw": "26.1"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "12",
+   "hora": "02:45",
+   "hora_punta": "false",
+   "demanda_mw": "26.03"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "13",
+   "hora": "03:00",
+   "hora_punta": "false",
+   "demanda_mw": "25.99"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "14",
+   "hora": "03:15",
+   "hora_punta": "false",
+   "demanda_mw": "26.01"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "15",
+   "hora": "03:30",
+   "hora_punta": "false",
+   "demanda_mw": "25.96"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "16",
+   "hora": "03:45",
+   "hora_punta": "false",
+   "demanda_mw": "25.97"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "17",
+   "hora": "04:00",
+   "hora_punta": "false",
+   "demanda_mw": "26.03"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "18",
+   "hora": "04:15",
+   "hora_punta": "false",
+   "demanda_mw": "26.25"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "19",
+   "hora": "04:30",
+   "hora_punta": "false",
+   "demanda_mw": "26.43"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "20",
+   "hora": "04:45",
+   "hora_punta": "false",
+   "demanda_mw": "26.62"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "21",
+   "hora": "05:00",
+   "hora_punta": "false",
+   "demanda_mw": "26.84"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "22",
+   "hora": "05:15",
+   "hora_punta": "false",
+   "demanda_mw": "27.24"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "23",
+   "hora": "05:30",
+   "hora_punta": "false",
+   "demanda_mw": "27.75"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "24",
+   "hora": "05:45",
+   "hora_punta": "false",
+   "demanda_mw": "28.15"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "25",
+   "hora": "06:00",
+   "hora_punta": "false",
+   "demanda_mw": "28.6"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "26",
+   "hora": "06:15",
+   "hora_punta": "false",
+   "demanda_mw": "29.5"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "27",
+   "hora": "06:30",
+   "hora_punta": "false",
+   "demanda_mw": "30.41"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "28",
+   "hora": "06:45",
+   "hora_punta": "false",
+   "demanda_mw": "31.58"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "29",
+   "hora": "07:00",
+   "hora_punta": "false",
+   "demanda_mw": "32.99"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "30",
+   "hora": "07:15",
+   "hora_punta": "false",
+   "demanda_mw": "36.19"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "31",
+   "hora": "07:30",
+   "hora_punta": "false",
+   "demanda_mw": "39.41"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "32",
+   "hora": "07:45",
+   "hora_punta": "false",
+   "demanda_mw": "42.14"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "33",
+   "hora": "08:00",
+   "hora_punta": "false",
+   "demanda_mw": "44.51"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "34",
+   "hora": "08:15",
+   "hora_punta": "false",
+   "demanda_mw": "47.6"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "35",
+   "hora": "08:30",
+   "hora_punta": "false",
+   "demanda_mw": "50.18"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "36",
+   "hora": "08:45",
+   "hora_punta": "false",
+   "demanda_mw": "52.2"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "37",
+   "hora": "09:00",
+   "hora_punta": "false",
+   "demanda_mw": "53.91"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "38",
+   "hora": "09:15",
+   "hora_punta": "false",
+   "demanda_mw": "55.53"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "39",
+   "hora": "09:30",
+   "hora_punta": "false",
+   "demanda_mw": "56.72"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "40",
+   "hora": "09:45",
+   "hora_punta": "false",
+   "demanda_mw": "57.58"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "41",
+   "hora": "10:00",
+   "hora_punta": "false",
+   "demanda_mw": "58.2"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "42",
+   "hora": "10:15",
+   "hora_punta": "false",
+   "demanda_mw": "58.96"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "43",
+   "hora": "10:30",
+   "hora_punta": "false",
+   "demanda_mw": "59.51"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "44",
+   "hora": "10:45",
+   "hora_punta": "false",
+   "demanda_mw": "59.77"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "45",
+   "hora": "11:00",
+   "hora_punta": "false",
+   "demanda_mw": "60.07"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "46",
+   "hora": "11:15",
+   "hora_punta": "false",
+   "demanda_mw": "60.44"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "47",
+   "hora": "11:30",
+   "hora_punta": "false",
+   "demanda_mw": "60.72"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "48",
+   "hora": "11:45",
+   "hora_punta": "false",
+   "demanda_mw": "60.94"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "49",
+   "hora": "12:00",
+   "hora_punta": "false",
+   "demanda_mw": "61.0"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "50",
+   "hora": "12:15",
+   "hora_punta": "false",
+   "demanda_mw": "60.45"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "51",
+   "hora": "12:30",
+   "hora_punta": "false",
+   "demanda_mw": "59.75"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "52",
+   "hora": "12:45",
+   "hora_punta": "false",
+   "demanda_mw": "59.05"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "53",
+   "hora": "13:00",
+   "hora_punta": "false",
+   "demanda_mw": "58.59"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "54",
+   "hora": "13:15",
+   "hora_punta": "false",
+   "demanda_mw": "58.12"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "55",
+   "hora": "13:30",
+   "hora_punta": "false",
+   "demanda_mw": "57.66"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "56",
+   "hora": "13:45",
+   "hora_punta": "false",
+   "demanda_mw": "57.84"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "57",
+   "hora": "14:00",
+   "hora_punta": "false",
+   "demanda_mw": "58.26"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "58",
+   "hora": "14:15",
+   "hora_punta": "false",
+   "demanda_mw": "59.35"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "59",
+   "hora": "14:30",
+   "hora_punta": "false",
+   "demanda_mw": "60.2"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "60",
+   "hora": "14:45",
+   "hora_punta": "false",
+   "demanda_mw": "60.49"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "61",
+   "hora": "15:00",
+   "hora_punta": "false",
+   "demanda_mw": "60.53"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "62",
+   "hora": "15:15",
+   "hora_punta": "false",
+   "demanda_mw": "60.55"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "63",
+   "hora": "15:30",
+   "hora_punta": "false",
+   "demanda_mw": "60.29"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "64",
+   "hora": "15:45",
+   "hora_punta": "false",
+   "demanda_mw": "59.98"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "65",
+   "hora": "16:00",
+   "hora_punta": "false",
+   "demanda_mw": "59.35"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "66",
+   "hora": "16:15",
+   "hora_punta": "false",
+   "demanda_mw": "58.77"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "67",
+   "hora": "16:30",
+   "hora_punta": "false",
+   "demanda_mw": "57.93"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "68",
+   "hora": "16:45",
+   "hora_punta": "false",
+   "demanda_mw": "56.65"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "69",
+   "hora": "17:00",
+   "hora_punta": "false",
+   "demanda_mw": "55.25"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "70",
+   "hora": "17:15",
+   "hora_punta": "false",
+   "demanda_mw": "53.55"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "71",
+   "hora": "17:30",
+   "hora_punta": "false",
+   "demanda_mw": "52.18"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "72",
+   "hora": "17:45",
+   "hora_punta": "false",
+   "demanda_mw": "51.04"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "73",
+   "hora": "18:00",
+   "hora_punta": "true",
+   "demanda_mw": "50.07"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "74",
+   "hora": "18:15",
+   "hora_punta": "true",
+   "demanda_mw": "49.03"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "75",
+   "hora": "18:30",
+   "hora_punta": "true",
+   "demanda_mw": "48.38"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "76",
+   "hora": "18:45",
+   "hora_punta": "true",
+   "demanda_mw": "47.54"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "77",
+   "hora": "19:00",
+   "hora_punta": "true",
+   "demanda_mw": "46.01"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "78",
+   "hora": "19:15",
+   "hora_punta": "true",
+   "demanda_mw": "44.36"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "79",
+   "hora": "19:30",
+   "hora_punta": "true",
+   "demanda_mw": "43.67"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "80",
+   "hora": "19:45",
+   "hora_punta": "true",
+   "demanda_mw": "42.9"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "81",
+   "hora": "20:00",
+   "hora_punta": "true",
+   "demanda_mw": "42.1"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "82",
+   "hora": "20:15",
+   "hora_punta": "true",
+   "demanda_mw": "41.15"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "83",
+   "hora": "20:30",
+   "hora_punta": "true",
+   "demanda_mw": "39.99"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "84",
+   "hora": "20:45",
+   "hora_punta": "true",
+   "demanda_mw": "39.43"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "85",
+   "hora": "21:00",
+   "hora_punta": "true",
+   "demanda_mw": "38.83"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "86",
+   "hora": "21:15",
+   "hora_punta": "true",
+   "demanda_mw": "38.44"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "87",
+   "hora": "21:30",
+   "hora_punta": "true",
+   "demanda_mw": "37.69"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "88",
+   "hora": "21:45",
+   "hora_punta": "true",
+   "demanda_mw": "37.02"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "89",
+   "hora": "22:00",
+   "hora_punta": "true",
+   "demanda_mw": "36.31"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "90",
+   "hora": "22:15",
+   "hora_punta": "true",
+   "demanda_mw": "35.28"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "91",
+   "hora": "22:30",
+   "hora_punta": "true",
+   "demanda_mw": "34.64"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "92",
+   "hora": "22:45",
+   "hora_punta": "true",
+   "demanda_mw": "33.97"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "93",
+   "hora": "23:00",
+   "hora_punta": "false",
+   "demanda_mw": "33.27"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "94",
+   "hora": "23:15",
+   "hora_punta": "false",
+   "demanda_mw": "32.42"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "95",
+   "hora": "23:30",
+   "hora_punta": "false",
+   "demanda_mw": "31.65"
+  },
+  {
+   "segmento": "REGULADO_MAXIMETRO",
+   "intervalo_dia": "96",
+   "hora": "23:45",
+   "hora_punta": "false",
+   "demanda_mw": "31.16"
+  }
+ ],
+ "comentarios": [
+  {
+   "capa": "bronze",
+   "objetos": "2",
+   "columnas": "32",
+   "columnas_sin_comment": "0"
+  },
+  {
+   "capa": "gold",
+   "objetos": "7",
+   "columnas": "119",
+   "columnas_sin_comment": "0"
+  },
+  {
+   "capa": "silver",
+   "objetos": "5",
+   "columnas": "64",
+   "columnas_sin_comment": "0"
+  }
+ ],
+ "merge_fact": [
+  {
+   "version": "56",
+   "timestamp": "2026-12-11T07:28:44.000Z",
+   "filas_origen": "13952842",
+   "insertadas": "0",
+   "actualizadas": "0"
+  },
+  {
+   "version": "38",
+   "timestamp": "2026-12-11T07:13:27.000Z",
+   "filas_origen": "13952842",
+   "insertadas": "0",
+   "actualizadas": "0"
+  },
+  {
+   "version": "18",
+   "timestamp": "2026-12-11T07:04:27.000Z",
+   "filas_origen": "13952842",
+   "insertadas": "13952842",
+   "actualizadas": "0"
+  }
+ ],
+ "vistas_gold": [
+  {
+   "vista": "dp_alertas_maxima_demanda",
+   "tipo": "VIEW",
+   "comment": "Data Product 2 - Monitoreo de Máxima Demanda: alertas de picos atípicos diarios (máxima demanda del día >= 1.5 veces la mediana diaria del mes y >= 5 kW). Permite contactar al cliente antes del cierre para gestionar su carga y anticipar reclamos por cargo de potencia. Fuente: silver.consumo_diario_suministro + silver.dim_suministro."
+  },
+  {
+   "vista": "dp_consumo_diario_suministro",
+   "tipo": "VIEW",
+   "comment": "Data Product 1 - Consumo Diario de Clientes (dominio Comercial - Grandes Clientes). Una fila por suministro y día con energía total, en punta y fuera de punta, máxima demanda, factor de carga, completitud y alerta de variación frente al mismo día de semana. Consumidores: ejecutivos de grandes clientes, facturación y atención al cliente. Fuente: silver.consumo_diario_suministro + silver.dim_suministro."
+  },
+  {
+   "vista": "dp_consumo_mensual_suministro",
+   "tipo": "VIEW",
+   "comment": "Data Product 1 - Consumo Diario de Clientes: vista de resumen mensual por suministro (energía total y en punta, máxima demanda, factor de carga y completitud). Sirve para conciliar con facturación y priorizar la gestión comercial. Fuente: silver.consumo_diario_suministro + silver.dim_suministro."
+  },
+  {
+   "vista": "dp_curva_carga_segmento",
+   "tipo": "VIEW",
+   "comment": "Data Product 2 - Monitoreo de Máxima Demanda: curva de carga típica por segmento, tarifa, nivel de tensión y tipo de día en intervalos de 15 minutos. Muestra cuándo se forma la punta del sistema y qué segmentos la explican, para planeamiento de red y programas de gestión de demanda. Fuente: silver.fact_lectura_15min + silver.dim_suministro."
+  },
+  {
+   "vista": "dp_maxima_demanda_mensual",
+   "tipo": "VIEW",
+   "comment": "Data Product 2 - Monitoreo de Máxima Demanda (dominio Comercial - Tarifas). Una fila por suministro y mes con la máxima demanda total y en punta, su momento, la demanda media en punta y la calificación tarifaria estimada frente a la declarada. Consumidores: gestión tarifaria, ejecutivos de grandes clientes y planeamiento de red. Fuente: silver.consumo_diario_suministro + silver.dim_suministro."
+  },
+  {
+   "vista": "dp_salud_telemetria_resumen",
+   "tipo": "VIEW",
+   "comment": "Data Product 3 - Salud de la Telemetría: resumen ejecutivo por mes, segmento y diagnóstico (cuántos medidores están sin comunicación, sin consumo, intermitentes u OK). Indicador de gestión para la jefatura de medición. Fuente: gold.dp_salud_telemetria_suministro."
+  },
+  {
+   "vista": "dp_salud_telemetria_suministro",
+   "tipo": "VIEW",
+   "comment": "Data Product 3 - Salud de la Telemetría de Medidores (dominio Operaciones - Medición). Una fila por suministro y mes con completitud de lecturas, huecos, días en cero y un diagnóstico con prioridad y acción sugerida. Consumidores: jefatura de medición, cuadrillas de campo y facturación (para evitar consumos estimados). Fuente: silver.consumo_diario_suministro + silver.dim_suministro."
+  }
+ ],
+ "dq": [
+  {
+   "capa": "bronze",
+   "objeto": "g1_catalog.bronze.lds_clientes_libres_raw",
+   "regla": "B01_COLUMNAS_FALTANTES_CLIENTES_LIBRES",
+   "descripcion": "Columnas del contrato de la fuente ausentes en la cabecera del CSV",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "bronze",
+   "objeto": "g1_catalog.bronze.lds_clientes_libres_raw",
+   "regla": "B02_EVOLUCION_ESQUEMA_CLIENTES_LIBRES",
+   "descripcion": "Columnas nuevas en el CSV (se agregan a Bronze por evolución de esquema)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "bronze",
+   "objeto": "g1_catalog.bronze.lds_clientes_libres_raw",
+   "regla": "B03_SEPARADOR_CLIENTES_LIBRES",
+   "descripcion": "Separador detectado igual al esperado (';')",
+   "valor": "1.0",
+   "umbral": "= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "bronze",
+   "objeto": "g1_catalog.bronze.lds_clientes_libres_raw",
+   "regla": "B04_RECONCILIACION_CLIENTES_LIBRES",
+   "descripcion": "Filas del CSV menos filas escritas en Bronze para la fecha_carga",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "bronze",
+   "objeto": "g1_catalog.bronze.lds_clientes_libres_raw",
+   "regla": "B05_FILAS_RESCATADAS_CLIENTES_LIBRES",
+   "descripcion": "Filas con datos rescatados (_rescued_data no nulo)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "bronze",
+   "objeto": "g1_catalog.bronze.lds_clientes_libres_raw",
+   "regla": "B06_VOLUMEN_CLIENTES_LIBRES",
+   "descripcion": "Filas cargadas en Bronze (el archivo no debe venir vacío)",
+   "valor": "3228960.0",
+   "umbral": "> 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "bronze",
+   "objeto": "g1_catalog.bronze.lds_maximetros_raw",
+   "regla": "B01_COLUMNAS_FALTANTES_MAXIMETROS",
+   "descripcion": "Columnas del contrato de la fuente ausentes en la cabecera del CSV",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "bronze",
+   "objeto": "g1_catalog.bronze.lds_maximetros_raw",
+   "regla": "B02_EVOLUCION_ESQUEMA_MAXIMETROS",
+   "descripcion": "Columnas nuevas en el CSV (se agregan a Bronze por evolución de esquema)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "bronze",
+   "objeto": "g1_catalog.bronze.lds_maximetros_raw",
+   "regla": "B03_SEPARADOR_MAXIMETROS",
+   "descripcion": "Separador detectado igual al esperado (',')",
+   "valor": "1.0",
+   "umbral": "= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "bronze",
+   "objeto": "g1_catalog.bronze.lds_maximetros_raw",
+   "regla": "B04_RECONCILIACION_MAXIMETROS",
+   "descripcion": "Filas del CSV menos filas escritas en Bronze para la fecha_carga",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "bronze",
+   "objeto": "g1_catalog.bronze.lds_maximetros_raw",
+   "regla": "B05_FILAS_RESCATADAS_MAXIMETROS",
+   "descripcion": "Filas con datos rescatados (_rescued_data no nulo)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "bronze",
+   "objeto": "g1_catalog.bronze.lds_maximetros_raw",
+   "regla": "B06_VOLUMEN_MAXIMETROS",
+   "descripcion": "Filas cargadas en Bronze (el archivo no debe venir vacío)",
+   "valor": "1.0723882E7",
+   "umbral": "> 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "silver",
+   "objeto": "g1_catalog.silver.fact_lectura_15min",
+   "regla": "S01_RECONCILIACION_CLIENTE_LIBRE",
+   "descripcion": "Filas Bronze - (válidas + cuarentena) para la fecha_carga",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "silver",
+   "objeto": "g1_catalog.silver.fact_lectura_15min",
+   "regla": "S01_RECONCILIACION_REGULADO_MAXIMETRO",
+   "descripcion": "Filas Bronze - (válidas + cuarentena) para la fecha_carga",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "silver",
+   "objeto": "g1_catalog.silver.lecturas_cuarentena",
+   "regla": "S02_PCT_CUARENTENA_CLIENTE_LIBRE",
+   "descripcion": "Porcentaje de filas enviadas a cuarentena",
+   "valor": "0.0",
+   "umbral": "<= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "silver",
+   "objeto": "g1_catalog.silver.lecturas_cuarentena",
+   "regla": "S02_PCT_CUARENTENA_REGULADO_MAXIMETRO",
+   "descripcion": "Porcentaje de filas enviadas a cuarentena",
+   "valor": "0.0",
+   "umbral": "<= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "silver",
+   "objeto": "g1_catalog.silver.fact_lectura_15min",
+   "regla": "S03_DUPLICADOS_REMOVIDOS_CLIENTE_LIBRE",
+   "descripcion": "Lecturas duplicadas por (suministro, ts_inicio) descartadas en la deduplicación",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "silver",
+   "objeto": "g1_catalog.silver.fact_lectura_15min",
+   "regla": "S03_DUPLICADOS_REMOVIDOS_REGULADO_MAXIMETRO",
+   "descripcion": "Lecturas duplicadas por (suministro, ts_inicio) descartadas en la deduplicación",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "silver",
+   "objeto": "g1_catalog.silver.fact_lectura_15min",
+   "regla": "S04_UNICIDAD_CLAVE",
+   "descripcion": "Claves (segmento, suministro, ts_inicio) repetidas en Silver",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "silver",
+   "objeto": "g1_catalog.silver.fact_lectura_15min",
+   "regla": "S05_COMPLETITUD_CLIENTE_LIBRE",
+   "descripcion": "Intervalos reportados / esperados (suministros x días del mes x 96)",
+   "valor": "100.0",
+   "umbral": ">= 95",
+   "estado": "OK"
+  },
+  {
+   "capa": "silver",
+   "objeto": "g1_catalog.silver.fact_lectura_15min",
+   "regla": "S05_COMPLETITUD_REGULADO_MAXIMETRO",
+   "descripcion": "Intervalos reportados / esperados (suministros x días del mes x 96)",
+   "valor": "93.79112371468713",
+   "umbral": ">= 95",
+   "estado": "ALERTA"
+  },
+  {
+   "capa": "silver",
+   "objeto": "g1_catalog.silver.fact_lectura_15min",
+   "regla": "S06_PCT_INTERVALOS_CERO_CLIENTE_LIBRE",
+   "descripcion": "Porcentaje de intervalos con 0 kWh (posible medidor sin consumo o con falla)",
+   "valor": "0.54779247807344",
+   "umbral": "<= 10",
+   "estado": "OK"
+  },
+  {
+   "capa": "silver",
+   "objeto": "g1_catalog.silver.fact_lectura_15min",
+   "regla": "S06_PCT_INTERVALOS_CERO_REGULADO_MAXIMETRO",
+   "descripcion": "Porcentaje de intervalos con 0 kWh (posible medidor sin consumo o con falla)",
+   "valor": "22.1848487329495",
+   "umbral": "<= 10",
+   "estado": "ALERTA"
+  },
+  {
+   "capa": "silver",
+   "objeto": "g1_catalog.silver.fact_lectura_15min",
+   "regla": "S07_BANDERA_HP_FUENTE_CLIENTE_LIBRE",
+   "descripcion": "Porcentaje de intervalos cuya bandera P/FP de la fuente difiere de la hora punta regulada",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "silver",
+   "objeto": "g1_catalog.silver.fact_lectura_15min",
+   "regla": "S07_BANDERA_HP_FUENTE_REGULADO_MAXIMETRO",
+   "descripcion": "Porcentaje de intervalos cuya bandera P/FP de la fuente difiere de la hora punta regulada",
+   "valor": "1.74225154659479",
+   "umbral": "= 0",
+   "estado": "ALERTA"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "G00_VISTA_CON_DATOS",
+   "descripcion": "La vista del Data Product responde y devuelve filas",
+   "valor": "145715.0",
+   "umbral": "> 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_mensual_suministro",
+   "regla": "G00_VISTA_CON_DATOS",
+   "descripcion": "La vista del Data Product responde y devuelve filas",
+   "valor": "4927.0",
+   "umbral": "> 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_maxima_demanda_mensual",
+   "regla": "G00_VISTA_CON_DATOS",
+   "descripcion": "La vista del Data Product responde y devuelve filas",
+   "valor": "4927.0",
+   "umbral": "> 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_alertas_maxima_demanda",
+   "regla": "G00_VISTA_CON_DATOS",
+   "descripcion": "La vista del Data Product responde y devuelve filas",
+   "valor": "2599.0",
+   "umbral": "> 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_curva_carga_segmento",
+   "regla": "G00_VISTA_CON_DATOS",
+   "descripcion": "La vista del Data Product responde y devuelve filas",
+   "valor": "3456.0",
+   "umbral": "> 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_suministro",
+   "regla": "G00_VISTA_CON_DATOS",
+   "descripcion": "La vista del Data Product responde y devuelve filas",
+   "valor": "4927.0",
+   "umbral": "> 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_resumen",
+   "regla": "G00_VISTA_CON_DATOS",
+   "descripcion": "La vista del Data Product responde y devuelve filas",
+   "valor": "8.0",
+   "umbral": "> 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "C01_EXISTE_dp_consumo_diario",
+   "descripcion": "La vista declarada en el contrato existe en Gold",
+   "valor": "1.0",
+   "umbral": "= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_mensual_suministro",
+   "regla": "C01_EXISTE_dp_consumo_diario",
+   "descripcion": "La vista declarada en el contrato existe en Gold",
+   "valor": "1.0",
+   "umbral": "= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_maxima_demanda_mensual",
+   "regla": "C01_EXISTE_dp_maxima_demanda",
+   "descripcion": "La vista declarada en el contrato existe en Gold",
+   "valor": "1.0",
+   "umbral": "= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_alertas_maxima_demanda",
+   "regla": "C01_EXISTE_dp_maxima_demanda",
+   "descripcion": "La vista declarada en el contrato existe en Gold",
+   "valor": "1.0",
+   "umbral": "= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_curva_carga_segmento",
+   "regla": "C01_EXISTE_dp_maxima_demanda",
+   "descripcion": "La vista declarada en el contrato existe en Gold",
+   "valor": "1.0",
+   "umbral": "= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_suministro",
+   "regla": "C01_EXISTE_dp_salud_telemetria",
+   "descripcion": "La vista declarada en el contrato existe en Gold",
+   "valor": "1.0",
+   "umbral": "= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_resumen",
+   "regla": "C01_EXISTE_dp_salud_telemetria",
+   "descripcion": "La vista declarada en el contrato existe en Gold",
+   "valor": "1.0",
+   "umbral": "= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "C02_ES_VISTA_dp_consumo_diario",
+   "descripcion": "El objeto Gold del contrato es una VISTA (no tabla física)",
+   "valor": "1.0",
+   "umbral": "= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_mensual_suministro",
+   "regla": "C02_ES_VISTA_dp_consumo_diario",
+   "descripcion": "El objeto Gold del contrato es una VISTA (no tabla física)",
+   "valor": "1.0",
+   "umbral": "= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_maxima_demanda_mensual",
+   "regla": "C02_ES_VISTA_dp_maxima_demanda",
+   "descripcion": "El objeto Gold del contrato es una VISTA (no tabla física)",
+   "valor": "1.0",
+   "umbral": "= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_alertas_maxima_demanda",
+   "regla": "C02_ES_VISTA_dp_maxima_demanda",
+   "descripcion": "El objeto Gold del contrato es una VISTA (no tabla física)",
+   "valor": "1.0",
+   "umbral": "= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_curva_carga_segmento",
+   "regla": "C02_ES_VISTA_dp_maxima_demanda",
+   "descripcion": "El objeto Gold del contrato es una VISTA (no tabla física)",
+   "valor": "1.0",
+   "umbral": "= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_suministro",
+   "regla": "C02_ES_VISTA_dp_salud_telemetria",
+   "descripcion": "El objeto Gold del contrato es una VISTA (no tabla física)",
+   "valor": "1.0",
+   "umbral": "= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_resumen",
+   "regla": "C02_ES_VISTA_dp_salud_telemetria",
+   "descripcion": "El objeto Gold del contrato es una VISTA (no tabla física)",
+   "valor": "1.0",
+   "umbral": "= 1",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "C03_ESQUEMA_dp_consumo_diario",
+   "descripcion": "Columnas y tipos de la vista iguales al contrato (cambio incompatible = ERROR)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_mensual_suministro",
+   "regla": "C03_ESQUEMA_dp_consumo_diario",
+   "descripcion": "Columnas y tipos de la vista iguales al contrato (cambio incompatible = ERROR)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_maxima_demanda_mensual",
+   "regla": "C03_ESQUEMA_dp_maxima_demanda",
+   "descripcion": "Columnas y tipos de la vista iguales al contrato (cambio incompatible = ERROR)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_alertas_maxima_demanda",
+   "regla": "C03_ESQUEMA_dp_maxima_demanda",
+   "descripcion": "Columnas y tipos de la vista iguales al contrato (cambio incompatible = ERROR)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_curva_carga_segmento",
+   "regla": "C03_ESQUEMA_dp_maxima_demanda",
+   "descripcion": "Columnas y tipos de la vista iguales al contrato (cambio incompatible = ERROR)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_suministro",
+   "regla": "C03_ESQUEMA_dp_salud_telemetria",
+   "descripcion": "Columnas y tipos de la vista iguales al contrato (cambio incompatible = ERROR)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_resumen",
+   "regla": "C03_ESQUEMA_dp_salud_telemetria",
+   "descripcion": "Columnas y tipos de la vista iguales al contrato (cambio incompatible = ERROR)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "C04_NO_NULO_dp_consumo_diario.dp_consumo_diario_suministro.demanda_max_kw",
+   "descripcion": "Valores nulos en demanda_max_kw",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "C04_NO_NULO_dp_consumo_diario.dp_consumo_diario_suministro.energia_kwh",
+   "descripcion": "Valores nulos en energia_kwh",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "C04_NO_NULO_dp_consumo_diario.dp_consumo_diario_suministro.fecha",
+   "descripcion": "Valores nulos en fecha",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "C04_NO_NULO_dp_consumo_diario.dp_consumo_diario_suministro.intervalos_reportados",
+   "descripcion": "Valores nulos en intervalos_reportados",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "C04_NO_NULO_dp_consumo_diario.dp_consumo_diario_suministro.periodo",
+   "descripcion": "Valores nulos en periodo",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "C04_NO_NULO_dp_consumo_diario.dp_consumo_diario_suministro.segmento",
+   "descripcion": "Valores nulos en segmento",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "C04_NO_NULO_dp_consumo_diario.dp_consumo_diario_suministro.suministro_id",
+   "descripcion": "Valores nulos en suministro_id",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_mensual_suministro",
+   "regla": "C04_NO_NULO_dp_consumo_diario.dp_consumo_mensual_suministro.demanda_max_kw",
+   "descripcion": "Valores nulos en demanda_max_kw",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_mensual_suministro",
+   "regla": "C04_NO_NULO_dp_consumo_diario.dp_consumo_mensual_suministro.energia_kwh",
+   "descripcion": "Valores nulos en energia_kwh",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_mensual_suministro",
+   "regla": "C04_NO_NULO_dp_consumo_diario.dp_consumo_mensual_suministro.periodo",
+   "descripcion": "Valores nulos en periodo",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_mensual_suministro",
+   "regla": "C04_NO_NULO_dp_consumo_diario.dp_consumo_mensual_suministro.segmento",
+   "descripcion": "Valores nulos en segmento",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_mensual_suministro",
+   "regla": "C04_NO_NULO_dp_consumo_diario.dp_consumo_mensual_suministro.suministro_id",
+   "descripcion": "Valores nulos en suministro_id",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_alertas_maxima_demanda",
+   "regla": "C04_NO_NULO_dp_maxima_demanda.dp_alertas_maxima_demanda.demanda_max_kw",
+   "descripcion": "Valores nulos en demanda_max_kw",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_alertas_maxima_demanda",
+   "regla": "C04_NO_NULO_dp_maxima_demanda.dp_alertas_maxima_demanda.fecha",
+   "descripcion": "Valores nulos en fecha",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_alertas_maxima_demanda",
+   "regla": "C04_NO_NULO_dp_maxima_demanda.dp_alertas_maxima_demanda.mediana_diaria_mes_kw",
+   "descripcion": "Valores nulos en mediana_diaria_mes_kw",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_alertas_maxima_demanda",
+   "regla": "C04_NO_NULO_dp_maxima_demanda.dp_alertas_maxima_demanda.severidad",
+   "descripcion": "Valores nulos en severidad",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_alertas_maxima_demanda",
+   "regla": "C04_NO_NULO_dp_maxima_demanda.dp_alertas_maxima_demanda.suministro_id",
+   "descripcion": "Valores nulos en suministro_id",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_curva_carga_segmento",
+   "regla": "C04_NO_NULO_dp_maxima_demanda.dp_curva_carga_segmento.demanda_promedio_kw",
+   "descripcion": "Valores nulos en demanda_promedio_kw",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_curva_carga_segmento",
+   "regla": "C04_NO_NULO_dp_maxima_demanda.dp_curva_carga_segmento.intervalo_dia",
+   "descripcion": "Valores nulos en intervalo_dia",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_curva_carga_segmento",
+   "regla": "C04_NO_NULO_dp_maxima_demanda.dp_curva_carga_segmento.periodo",
+   "descripcion": "Valores nulos en periodo",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_curva_carga_segmento",
+   "regla": "C04_NO_NULO_dp_maxima_demanda.dp_curva_carga_segmento.segmento",
+   "descripcion": "Valores nulos en segmento",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_curva_carga_segmento",
+   "regla": "C04_NO_NULO_dp_maxima_demanda.dp_curva_carga_segmento.tarifa",
+   "descripcion": "Valores nulos en tarifa",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_curva_carga_segmento",
+   "regla": "C04_NO_NULO_dp_maxima_demanda.dp_curva_carga_segmento.tipo_dia",
+   "descripcion": "Valores nulos en tipo_dia",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_maxima_demanda_mensual",
+   "regla": "C04_NO_NULO_dp_maxima_demanda.dp_maxima_demanda_mensual.demanda_max_kw",
+   "descripcion": "Valores nulos en demanda_max_kw",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_maxima_demanda_mensual",
+   "regla": "C04_NO_NULO_dp_maxima_demanda.dp_maxima_demanda_mensual.fecha_hora_demanda_max",
+   "descripcion": "Valores nulos en fecha_hora_demanda_max",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_maxima_demanda_mensual",
+   "regla": "C04_NO_NULO_dp_maxima_demanda.dp_maxima_demanda_mensual.horas_punta_mes",
+   "descripcion": "Valores nulos en horas_punta_mes",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_maxima_demanda_mensual",
+   "regla": "C04_NO_NULO_dp_maxima_demanda.dp_maxima_demanda_mensual.periodo",
+   "descripcion": "Valores nulos en periodo",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_maxima_demanda_mensual",
+   "regla": "C04_NO_NULO_dp_maxima_demanda.dp_maxima_demanda_mensual.segmento",
+   "descripcion": "Valores nulos en segmento",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_maxima_demanda_mensual",
+   "regla": "C04_NO_NULO_dp_maxima_demanda.dp_maxima_demanda_mensual.suministro_id",
+   "descripcion": "Valores nulos en suministro_id",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_resumen",
+   "regla": "C04_NO_NULO_dp_salud_telemetria.dp_salud_telemetria_resumen.estado_telemetria",
+   "descripcion": "Valores nulos en estado_telemetria",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_resumen",
+   "regla": "C04_NO_NULO_dp_salud_telemetria.dp_salud_telemetria_resumen.periodo",
+   "descripcion": "Valores nulos en periodo",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_resumen",
+   "regla": "C04_NO_NULO_dp_salud_telemetria.dp_salud_telemetria_resumen.segmento",
+   "descripcion": "Valores nulos en segmento",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_resumen",
+   "regla": "C04_NO_NULO_dp_salud_telemetria.dp_salud_telemetria_resumen.suministros",
+   "descripcion": "Valores nulos en suministros",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_suministro",
+   "regla": "C04_NO_NULO_dp_salud_telemetria.dp_salud_telemetria_suministro.completitud_pct",
+   "descripcion": "Valores nulos en completitud_pct",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_suministro",
+   "regla": "C04_NO_NULO_dp_salud_telemetria.dp_salud_telemetria_suministro.estado_telemetria",
+   "descripcion": "Valores nulos en estado_telemetria",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_suministro",
+   "regla": "C04_NO_NULO_dp_salud_telemetria.dp_salud_telemetria_suministro.intervalos_esperados",
+   "descripcion": "Valores nulos en intervalos_esperados",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_suministro",
+   "regla": "C04_NO_NULO_dp_salud_telemetria.dp_salud_telemetria_suministro.periodo",
+   "descripcion": "Valores nulos en periodo",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_suministro",
+   "regla": "C04_NO_NULO_dp_salud_telemetria.dp_salud_telemetria_suministro.prioridad_atencion",
+   "descripcion": "Valores nulos en prioridad_atencion",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_suministro",
+   "regla": "C04_NO_NULO_dp_salud_telemetria.dp_salud_telemetria_suministro.segmento",
+   "descripcion": "Valores nulos en segmento",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_suministro",
+   "regla": "C04_NO_NULO_dp_salud_telemetria.dp_salud_telemetria_suministro.suministro_id",
+   "descripcion": "Valores nulos en suministro_id",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "C05_UNICO_dp_consumo_diario.dp_consumo_diario_suministro",
+   "descripcion": "Claves repetidas en (segmento, suministro_id, fecha)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_mensual_suministro",
+   "regla": "C05_UNICO_dp_consumo_diario.dp_consumo_mensual_suministro",
+   "descripcion": "Claves repetidas en (segmento, suministro_id, periodo)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_alertas_maxima_demanda",
+   "regla": "C05_UNICO_dp_maxima_demanda.dp_alertas_maxima_demanda",
+   "descripcion": "Claves repetidas en (segmento, suministro_id, fecha)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_curva_carga_segmento",
+   "regla": "C05_UNICO_dp_maxima_demanda.dp_curva_carga_segmento",
+   "descripcion": "Claves repetidas en (periodo, segmento, tarifa, nivel_tension, tipo_dia, intervalo_dia)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_maxima_demanda_mensual",
+   "regla": "C05_UNICO_dp_maxima_demanda.dp_maxima_demanda_mensual",
+   "descripcion": "Claves repetidas en (segmento, suministro_id, periodo)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_resumen",
+   "regla": "C05_UNICO_dp_salud_telemetria.dp_salud_telemetria_resumen",
+   "descripcion": "Claves repetidas en (periodo, segmento, estado_telemetria)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_suministro",
+   "regla": "C05_UNICO_dp_salud_telemetria.dp_salud_telemetria_suministro",
+   "descripcion": "Claves repetidas en (segmento, suministro_id, periodo)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "C06_RANGO_dp_consumo_diario.dp_consumo_diario_suministro.completitud_pct",
+   "descripcion": "Valores de completitud_pct fuera de {'min': 0, 'max': 100}",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "C06_RANGO_dp_consumo_diario.dp_consumo_diario_suministro.energia_kwh",
+   "descripcion": "Valores de energia_kwh fuera de {'min': 0}",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "C06_RANGO_dp_consumo_diario.dp_consumo_diario_suministro.factor_carga",
+   "descripcion": "Valores de factor_carga fuera de {'min': 0, 'max': 1}",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_mensual_suministro",
+   "regla": "C06_RANGO_dp_consumo_diario.dp_consumo_mensual_suministro.completitud_pct",
+   "descripcion": "Valores de completitud_pct fuera de {'min': 0, 'max': 100}",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_alertas_maxima_demanda",
+   "regla": "C06_RANGO_dp_maxima_demanda.dp_alertas_maxima_demanda.ratio_vs_mediana",
+   "descripcion": "Valores de ratio_vs_mediana fuera de {'min': 1.5}",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_curva_carga_segmento",
+   "regla": "C06_RANGO_dp_maxima_demanda.dp_curva_carga_segmento.intervalo_dia",
+   "descripcion": "Valores de intervalo_dia fuera de {'min': 1, 'max': 96}",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_maxima_demanda_mensual",
+   "regla": "C06_RANGO_dp_maxima_demanda.dp_maxima_demanda_mensual.demanda_max_kw",
+   "descripcion": "Valores de demanda_max_kw fuera de {'min': 0}",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_maxima_demanda_mensual",
+   "regla": "C06_RANGO_dp_maxima_demanda.dp_maxima_demanda_mensual.factor_calificacion",
+   "descripcion": "Valores de factor_calificacion fuera de {'min': 0, 'max': 1}",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_resumen",
+   "regla": "C06_RANGO_dp_salud_telemetria.dp_salud_telemetria_resumen.pct_suministros",
+   "descripcion": "Valores de pct_suministros fuera de {'min': 0, 'max': 100}",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_suministro",
+   "regla": "C06_RANGO_dp_salud_telemetria.dp_salud_telemetria_suministro.completitud_pct",
+   "descripcion": "Valores de completitud_pct fuera de {'min': 0, 'max': 100}",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_suministro",
+   "regla": "C06_RANGO_dp_salud_telemetria.dp_salud_telemetria_suministro.prioridad_atencion",
+   "descripcion": "Valores de prioridad_atencion fuera de {'min': 1, 'max': 3}",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "C07_DOMINIO_dp_consumo_diario.dp_consumo_diario_suministro.alerta_consumo",
+   "descripcion": "Valores de alerta_consumo fuera del dominio permitido",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "C07_DOMINIO_dp_consumo_diario.dp_consumo_diario_suministro.segmento",
+   "descripcion": "Valores de segmento fuera del dominio permitido",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_alertas_maxima_demanda",
+   "regla": "C07_DOMINIO_dp_maxima_demanda.dp_alertas_maxima_demanda.severidad",
+   "descripcion": "Valores de severidad fuera del dominio permitido",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_maxima_demanda_mensual",
+   "regla": "C07_DOMINIO_dp_maxima_demanda.dp_maxima_demanda_mensual.calificacion_estimada",
+   "descripcion": "Valores de calificacion_estimada fuera del dominio permitido",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_suministro",
+   "regla": "C07_DOMINIO_dp_salud_telemetria.dp_salud_telemetria_suministro.estado_telemetria",
+   "descripcion": "Valores de estado_telemetria fuera del dominio permitido",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_diario_suministro",
+   "regla": "C08_FRESCURA_dp_consumo_diario.dp_consumo_diario_suministro",
+   "descripcion": "Horas desde la última actualización del dato",
+   "valor": "0.018333",
+   "umbral": "<= 192",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_consumo_mensual_suministro",
+   "regla": "C08_FRESCURA_dp_consumo_diario.dp_consumo_mensual_suministro",
+   "descripcion": "Horas desde la última actualización del dato",
+   "valor": "0.020278",
+   "umbral": "<= 192",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_alertas_maxima_demanda",
+   "regla": "C08_FRESCURA_dp_maxima_demanda.dp_alertas_maxima_demanda",
+   "descripcion": "Horas desde la última actualización del dato",
+   "valor": "0.025833",
+   "umbral": "<= 192",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_curva_carga_segmento",
+   "regla": "C08_FRESCURA_dp_maxima_demanda.dp_curva_carga_segmento",
+   "descripcion": "Horas desde la última actualización del dato",
+   "valor": "0.45",
+   "umbral": "<= 192",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_maxima_demanda_mensual",
+   "regla": "C08_FRESCURA_dp_maxima_demanda.dp_maxima_demanda_mensual",
+   "descripcion": "Horas desde la última actualización del dato",
+   "valor": "0.023056",
+   "umbral": "<= 192",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_resumen",
+   "regla": "C08_FRESCURA_dp_salud_telemetria.dp_salud_telemetria_resumen",
+   "descripcion": "Horas desde la última actualización del dato",
+   "valor": "0.033611",
+   "umbral": "<= 192",
+   "estado": "OK"
+  },
+  {
+   "capa": "gold",
+   "objeto": "g1_catalog.gold.dp_salud_telemetria_suministro",
+   "regla": "C08_FRESCURA_dp_salud_telemetria.dp_salud_telemetria_suministro",
+   "descripcion": "Horas desde la última actualización del dato",
+   "valor": "0.031667",
+   "umbral": "<= 192",
+   "estado": "OK"
+  },
+  {
+   "capa": "gobierno",
+   "objeto": "g1_catalog.*",
+   "regla": "G01_COMMENT_TABLAS_VISTAS",
+   "descripcion": "Tablas/vistas del pipeline sin COMMENT (de 14)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gobierno",
+   "objeto": "g1_catalog.*",
+   "regla": "G02_COMMENT_COLUMNAS",
+   "descripcion": "Columnas del pipeline sin COMMENT (de 215)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gobierno",
+   "objeto": "g1_catalog.gold",
+   "regla": "G03_GOLD_SOLO_VISTAS",
+   "descripcion": "Objetos Gold de los Data Products que no son vistas",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  },
+  {
+   "capa": "gobierno",
+   "objeto": "g1_catalog.gold",
+   "regla": "G04_GOLD_OBJETOS_AJENOS",
+   "descripcion": "Tablas físicas en Gold que no pertenecen a estos Data Products (heredadas de otros trabajos): ['acc_sql_pro_summary', 'consumo_mensual_cliente', 'consumo_diario_cliente', 'acc_sql_summary', 'acc_spark_summary']",
+   "valor": "5.0",
+   "umbral": "= 0",
+   "estado": "ALERTA"
+  },
+  {
+   "capa": "gobierno",
+   "objeto": "g1_catalog.gold",
+   "regla": "G05_ETIQUETAS_UC",
+   "descripcion": "Vistas Gold sin las etiquetas del contrato (dominio, data_product, clasificación)",
+   "valor": "0.0",
+   "umbral": "= 0",
+   "estado": "OK"
+  }
+ ],
+ "run": {
+  "job_id": 740145459721594,
+  "run_id": 556161393079224,
+  "nombre": "[dev enrique_huasupoma] g1_lds_medallion_dev",
+  "url": "https://adb-7405606514929835.15.azuredatabricks.net/?o=7405606514929835#job/740145459721594/run/556161393079224",
+  "estado": "SUCCESS",
+  "inicio_ms": 1796973872997,
+  "duracion_total_s": 415,
+  "tareas": [
+   {
+    "tarea": "silver_transformacion",
+    "estado": "SUCCESS",
+    "duracion_s": 163,
+    "depende_de": [
+     "bronze_clientes_libres",
+     "bronze_maximetros"
+    ]
+   },
+   {
+    "tarea": "bronze_maximetros",
+    "estado": "SUCCESS",
+    "duracion_s": 30,
+    "depende_de": [
+     "setup_catalogo"
+    ]
+   },
+   {
+    "tarea": "gobierno_calidad",
+    "estado": "SUCCESS",
+    "duracion_s": 91,
+    "depende_de": [
+     "gold_data_products"
+    ]
+   },
+   {
+    "tarea": "bronze_clientes_libres",
+    "estado": "SUCCESS",
+    "duracion_s": 29,
+    "depende_de": [
+     "setup_catalogo"
+    ]
+   },
+   {
+    "tarea": "setup_catalogo",
+    "estado": "SUCCESS",
+    "duracion_s": 103,
+    "depende_de": []
+   },
+   {
+    "tarea": "gold_data_products",
+    "estado": "SUCCESS",
+    "duracion_s": 24,
+    "depende_de": [
+     "silver_transformacion"
+    ]
+   }
+  ]
+ }
+}
