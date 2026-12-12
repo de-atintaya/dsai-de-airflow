@@ -16,8 +16,6 @@ El [DAG de Airflow del parcial](../../dags/G6_LAST_olist.py) depositó cinco CSV
 | 2 · Silver | [02_silver_olist](notebooks/02_silver_olist.py) | Una fila por pedido. Los ítems y las reseñas se agrupan por separado antes de asignar vendedor, ruta, elegibilidad y señal de traspaso. |
 | 3 · Gold | [03_gold_olist](notebooks/03_gold_olist.py) | Una fila por mes prometido, origen, destino y vendedor o categoría. Las consultas obtienen duración media y porcentajes a partir de sumas. |
 
-Evidencia histórica de la versión 1. El run manual `527284902010751` terminó con las tres tareas en estado `Succeeded` en 3 min 12 s sobre `DSAI's Cluster`. La captura de linaje muestra las cuatro entradas Bronze a Silver y la conexión de Silver a Gold. [Job](https://adb-7405606514929835.15.azuredatabricks.net/jobs/850775041447231?o=7405606514929835) · [Run integrado](https://adb-7405606514929835.15.azuredatabricks.net/jobs/850775041447231/runs/527284902010751?o=7405606514929835) · [Captura del run](evidencias/Run_Olist_G6_527284902010751.jpg) · [Captura del linaje](evidencias/Linaje_Olist_G6_Bronze_Silver_Gold.jpg)
-
 ## Consultar la versión 2
 
 En el notebook Gold, fijar el mes prometido con `mes_consulta`. La consulta nacional compara puntualidad, duración y porcentaje de reseñas bajas. Para las consultas de rutas y vendedores usar, por ejemplo, destino RJ y origen SP. Los parámetros afectan las consultas y la carga procesa el histórico completo.
