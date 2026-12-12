@@ -69,12 +69,20 @@ items_pedido = (
     .drop("candidato")
 )
 
+resenas = (
+    spark.table(bronze + "order_reviews").groupBy("order_id")
+    .agg(F.count("*").alias("n_resenas"), F.max(F.col("review_score").cast("int")).alias("puntuacion"))
+    .withColumn("calificacion", F.when(F.col("n_resenas") == 1, F.col("puntuacion")))
+    .drop("puntuacion")
+)
+
 base = (
     pedidos.select("order_id", "customer_id", "order_status",
                    dia("order_approved_at").alias("dia_aprobacion"),
                    dia("order_estimated_delivery_date").alias("dia_prometido"),
                    dia("order_delivered_carrier_date").alias("dia_traspaso"),
                    dia("order_delivered_customer_date").alias("dia_entrega"))
+    .join(resenas, "order_id", "left").fillna(0, subset=["n_resenas"])
     .join(items_pedido, "order_id", "left")
     .join(clientes.select("customer_id", estado("customer_state").alias("destino")), "customer_id", "left")
     .join(vendedores.select("seller_id", estado("seller_state").alias("origen"), "seller_city"), "seller_id", "left")
@@ -101,6 +109,8 @@ silver = (
                 .when(F.col("dia_entrega").isNull(), "sin_fecha_entrega_valida"))
     .withColumn("elegible", F.col("motivo_exclusion").isNull())
     .withColumn("tardio", F.when(F.col("elegible"), F.col("dia_entrega") > F.col("dia_prometido")))
+    .withColumn("dias_atraso", F.when(F.col("elegible"),
+                F.greatest(F.lit(0), F.datediff("dia_entrega", "dia_prometido"))))
     .withColumn("motivo_sin_evidencia", F.when(F.col("tardio"),
                 F.when(F.col("asignacion_vendedor") != "vendedor_unico", F.col("asignacion_vendedor"))
                 .when(F.col("items_con_limite") != F.col("n_items"), "falta_limite_de_despacho")
@@ -137,7 +147,15 @@ if silver.where("tardio AND senal_traspaso IS NULL").limit(1).count():
 
 # COMMAND ----------
 
-silver.write.format("delta").mode("overwrite").saveAsTable(tabla_silver)
+control_experiencia = marzo.agg(
+    F.sum("dias_atraso"),
+    F.count(F.when(F.col("n_resenas") == 0, 1)),
+    F.count(F.when(F.col("n_resenas") > 1, 1)),
+).first()
+if tuple(control_experiencia) != (17116, 68, 98):
+    raise ValueError(f"Duración o cobertura de reseñas inesperada: {control_experiencia}")
+
+silver.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable(tabla_silver)
 publicada = spark.table(tabla_silver)
 if exigir_clave_unica(publicada, "order_id") != n_pedidos:
     raise ValueError("La tabla Silver publicada difiere en cardinalidad")
@@ -175,8 +193,11 @@ print("SILVER_G06_OK")
 # COMMAND ----------
 
 # Diccionario del producto. Aplicar después de la recarga y verificar en Unity Catalog.
-comentario_tabla = "Entregas de Olist al nivel de un pedido. Integra pedidos, clientes, ítems y vendedores para determinar ruta aproximada, elegibilidad, tardanza y señal de traspaso al transportista."
+comentario_tabla = "Entregas de Olist al nivel de un pedido. Integra pedidos, clientes, ítems, vendedores y reseñas para determinar ruta aproximada, elegibilidad, tardanza y señal de traspaso al transportista."
 comentarios = {
+    "dias_atraso": "Días calendario después de la promesa. Cero si puntual y nulo si no es elegible.",
+    "n_resenas": "Número de reseñas asociadas al pedido.",
+    "calificacion": "Estrellas de la reseña única del pedido. Nulo si tiene cero o varias reseñas.",
     "order_id": "Identificador único del pedido Olist. Cada pedido ocupa una fila en Silver.",
     "customer_id": "Identificador del cliente asociado al pedido, usado para obtener el estado de destino.",
     "order_status": "Estado del pedido en Olist. El indicador de puntualidad requiere el estado delivered.",

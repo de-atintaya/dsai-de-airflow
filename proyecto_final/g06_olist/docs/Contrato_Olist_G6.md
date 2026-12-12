@@ -1,33 +1,29 @@
 # Contrato del data product de entregas de Olist
 
-**Versión funcional 1 · Gobierno revisado el 11 de diciembre de 2026**
+[Notebook Gold de la versión 2](https://adb-7405606514929835.15.azuredatabricks.net/editor/notebooks/4437917196368730?o=7405606514929835) · [Run integrado de la versión 2](https://adb-7405606514929835.15.azuredatabricks.net/jobs/850775041447231/runs/817263110799793?o=7405606514929835)
 
-| Campo | Acuerdo |
+El run 817263110799793 terminó con estado **Succeeded** en 6 min 36 s en DSAI's Cluster. Las tres tareas pasaron sus controles. Bronze concilió cinco fuentes. Silver conservó 99.441 pedidos únicos y Gold concilió las diez medidas por mes y ruta. Los diccionarios de Unity Catalog cubren las 30 columnas Silver y las 14 Gold. El grafo muestra las cinco tablas Bronze, incluida `raw_olist_order_reviews`, como entradas de Silver y la conexión de Silver a Gold. [Captura del run](../evidencias/Run_Olist_G6_817263110799793.png) · [Captura del linaje](../evidencias/Linaje_Olist_G6_Cinco_Fuentes.png)
+
+**Versión funcional 2 · 11 de diciembre de 2026**
+
+Operaciones mide qué proporción de pedidos llega tarde y cuántos días dura la demora, compara la frecuencia y duración por ruta y vendedor y contrasta las calificaciones de entregas tardías y puntuales. El mes prometido delimita la consulta. Las comparaciones describen asociaciones.
+
+| Elemento | Acuerdo |
 |---|---|
-| Producto y dominio | `g06_ops_entregas` · Operaciones. Permite priorizar investigaciones de retrasos por destino, ruta y vendedor. |
-| Responsable técnico | Luis Alberto Santos Tito, único integrante de G06. Mantiene los notebooks, el Job, los controles y el diccionario. Contacto: `luis.santos@utec.edu.pe`. |
-| Responsable funcional en el caso de negocio | Logística define la promesa, las exclusiones y la investigación que corresponde a cada señal. |
-| Consumidor | El analista de Operaciones revisa mensualmente los pedidos por mes prometido. Las tres consultas SQL de `03_gold_olist` permiten pasar de destino a ruta y de ruta a vendedor. |
-| Cobertura y publicación | Histórico fijo de 2016–2018. El Job `g06_ops_entregas_olist` ejecuta una recarga completa a demanda en `DSAI's Cluster`. |
-| Interfaz publicada | `g06_ops_entregas.gold.last_olist_retrasos_ruta_vendedor_mes`. Dimensiones: `mes_prometido`, `origen`, `destino`, `vendedor_o_categoria`. Conteos: `entregados_elegibles`, `tardios`, `traspaso_dentro`, `traspaso_posterior`, `sin_evidencia`. |
+| Dominio y consumidor | Operaciones de Olist. Logística interpreta los indicadores y determina qué investigar. |
+| Responsable técnico | Luis Alberto Santos Tito, único integrante de G06. Contacto: luis.santos@utec.edu.pe. |
+| Fuentes | Pedidos, clientes, ítems, vendedores y reseñas de Olist. Histórico fijo de 2016–2018. |
+| Servicio | Job a demanda en DSAI's Cluster. Recarga completa en orden Bronze → Silver → Gold. |
+| Interfaz | Tabla Delta `g06_ops_entregas.gold.last_olist_retrasos_ruta_vendedor_mes`. Una fila por mes prometido, origen, destino y vendedor o categoría. |
 
-## Reglas de cálculo y consumo
+## Reglas para Operaciones
 
-| Criterio operativo | Regla para el consumidor |
-|---|---|
-| 1. Cantidad de pedidos tardíos | Contar una vez cada pedido entregado cuyo día de entrega al cliente sea posterior al prometido. El conteo indica dónde se concentran los incumplimientos. |
-| 2. Tasa de tardanza | Dividir tardíos entre entregados elegibles y multiplicar por 100. Mostrar siempre el denominador. Para agrupar vendedores o rutas, sumar primero los conteos. Con cero elegibles, la tasa queda nula. |
-| 3. Señal de traspaso al transportista | Para cada tardío, clasificar el traspaso como **dentro del plazo** (incluye el día límite), **posterior al plazo** o **sin evidencia suficiente**. La primera señal orienta la revisión de tránsito y promesa. La segunda orienta la revisión de preparación y recojo. Para la tercera, conservar el pedido en el total y registrar qué evidencia falta. |
-
-| Elemento | Definición verificable |
-|---|---|
-| Cuatro fuentes del parcial | Pedidos aporta promesa, entrega al cliente y traspaso al transportista. Clientes aporta el estado de destino vía `customer_id`. Ítems aporta `seller_id` y `shipping_limit_date`. Vendedores aporta ciudad y estado del vendedor vía `seller_id`. La ruta dirigida usa `seller_state` como origen aproximado y `customer_state` como destino. El histórico identifica el domicilio registrado del vendedor; el almacén real de salida es desconocido. SP → RJ y RJ → SP son rutas distintas. SP → SP también es una ruta válida. |
-| Grano y cobertura | Una fila por pedido en Silver. Resumir los ítems por pedido antes del cruce. Asignar el vendedor cuando todos los ítems identifican al mismo vendedor. Conservar los casos multivendedor y los que carecen de vendedor en categorías separadas. Asignar origen indeterminado a ambos, incluso si varios vendedores comparten estado, para mantener una regla auditable a nivel de pedido. Para un vendedor único sin estado válido conservar su identificador y marcar origen indeterminado. Si falta el estado del cliente, conservar el pedido con destino indeterminado. Cada pedido elegible contribuye una sola vez. En marzo hubo 67 pedidos multivendedor entre los 8.556 elegibles. |
-| Entrega tardía | Entregados con fecha real y prometida válidas. Comparar días calendario bajo la misma convención horaria. Es tardío si el día de entrega al cliente supera el prometido. La misma regla se aplica a todas las rutas. Agrupar por mes prometido. Mostrar descartes por motivo y conservar destinos desconocidos. |
-| Señal de despacho | Solo para un pedido tardío de vendedor único. Comparar el día de `order_delivered_carrier_date` con el de `shipping_limit_date`. Clasificar «traspaso dentro del plazo», «traspaso posterior al plazo» o «sin evidencia suficiente». Usar esta última si falta información, los límites de los ítems difieren en día o la secuencia temporal es incoherente. El traspaso está registrado a nivel de pedido. |
-| Producto Gold | Tabla Delta publicada en `g06_ops_entregas.gold.last_olist_retrasos_ruta_vendedor_mes`. Una fila por mes prometido, estado de origen aproximado, estado de destino y vendedor o categoría de asignación. Guardar el total de entregados elegibles, el total de tardíos y los conteos de tardíos en las tres categorías de traspaso. Las consultas agregan esta misma tabla para pasar de destino a ruta y de ruta a vendedor. Calcular tasas a partir de sumas. |
-| Priorización | Ordenar los estados por número de tardíos y mostrar su tasa y volumen. Dentro del destino, ordenar rutas por tardíos y contrastar sus tasas. Dentro de la ruta, ordenar vendedores por tardíos con tasa y denominador visibles. Mostrar los casos indeterminados al conciliar y señalar su volumen por separado al seleccionar rutas conocidas. |
-| Consumo y control | Operaciones ve origen aproximado, destino, vendedor, volumen, tasa y distribución de señales. El equipo productor audita la secuencia de fechas desde Silver. El consumidor operativo consulta Gold. Unicidad de pedido en Silver y de la clave compuesta en Gold. Los conteos por vendedor o categoría deben sumar el total de su ruta y los conteos por ruta el total de su destino, incluidos los indeterminados. En cada nivel, cada tardío debe tener una señal o una razón de indeterminación. |
+- Un pedido es elegible si está entregado y tiene promesa y entrega válidas. Una entrega posterior al día prometido es tardía. Silver conserva un pedido por fila.
+- La ruta utiliza el estado del vendedor único y el del cliente. Con varios vendedores, el origen queda indeterminado y el pedido cuenta una vez. Los grupos indeterminados participan en los totales.
+- Tasa de tardanza = suma de `tardios` / suma de `entregados_elegibles`. Duración media entre tardíos = suma de `dias_atraso_total` / suma de `tardios`. Multiplicar por 100 para expresar una proporción como porcentaje. La mediana puede calcularse desde el detalle Silver.
+- Cada pedido con una única reseña tiene una calificación de 1 a 5. Las notas bajas son 1 y 2. Para cada grupo, dividir la suma de `tardios_nota_baja` o `puntuales_nota_baja` por la suma del correspondiente `tardios_evaluados` o `puntuales_evaluados`. Un denominador cero produce un indicador nulo.
+- El traspaso sigue disponible para profundizar en los tardíos. Las columnas `traspaso_dentro`, `traspaso_posterior` y `sin_evidencia` comparan el traspaso real con el día límite de despacho. Sus conteos reconcilian con los tardíos.
+- Bronze conserva las 99.224 filas de reseñas y su clave compuesta de pedido y reseña. Silver resume las reseñas antes de unirlas. Gold conserva únicamente medidas agregadas.
 
 ## Permisos verificados
 
@@ -43,11 +39,8 @@ Gold es la interfaz de consumo de Operaciones. Los permisos del catálogo del cu
 
 [Permisos de Gold](https://adb-7405606514929835.15.azuredatabricks.net/explore/data/g06_ops_entregas/gold/last_olist_retrasos_ruta_vendedor_mes?o=7405606514929835&activeTab=permissions) · [Job y permisos](https://adb-7405606514929835.15.azuredatabricks.net/jobs/850775041447231?o=7405606514929835)
 
-## Criterios de publicación y evidencia
+## Criterios de publicación
 
-1. Bronze conserva las filas y claves de los cuatro CSV de Azure Raw.
-2. Silver publica una fila por pedido, conserva los multivendedor con origen indeterminado y concilia elegibles y excluidos.
-3. Gold concilia los conteos con Silver. Las tres señales de traspaso suman el total de tardíos. En marzo de 2018 hubo **8.556 elegibles y 1.415 tardíos (16,54 %)**. Entre los tardíos, hubo 1.208 traspasos dentro del plazo, 204 posteriores y 3 sin evidencia suficiente.
-4. La publicación se acredita con el run exitoso y los controles de los notebooks. Unity Catalog conserva el diccionario y el linaje de las cuatro tablas Bronze hacia Silver y Gold.
+Conciliar las cinco fuentes y sus claves entre Raw y Bronze. Silver debe conservar 99.441 pedidos únicos y 96.470 elegibles. Gold debe conciliar sus diez medidas con Silver por mes y ruta y conservar los grupos indeterminados. Validar el diccionario completo de ambas tablas en Unity Catalog.
 
-[Diagrama de arquitectura](Arquitectura_Olist_G6.svg) · [Linaje verificado](../evidencias/Linaje_Olist_G6_Bronze_Silver_Gold.jpg) · [Resultados de Gold del run validado](https://adb-7405606514929835.15.azuredatabricks.net/jobs/850775041447231/runs/346247899659112/results-only?o=7405606514929835)
+En marzo de 2018 hubo 1.415 tardíos entre 8.556 entregados elegibles y se acumularon 17.116 días de atraso (12,10 por tardío). En SP → RJ hubo 306 tardíos entre 681 pedidos y 5.332 días de atraso. Entre los pedidos con una reseña, recibieron una o dos estrellas 964 de 1.375 tardíos y 741 de 7.015 puntuales. Los 68 pedidos sin reseña y los 98 con varias se conservan en los indicadores de entrega.

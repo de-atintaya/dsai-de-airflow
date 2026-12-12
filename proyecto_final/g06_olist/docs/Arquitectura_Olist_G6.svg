@@ -1,35 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1760" height="990" viewBox="0 0 1760 990" role="img" aria-labelledby="title desc">
 <title id="title">Arquitectura del producto de entregas de Olist</title>
-<desc id="desc">Airflow carga cuatro CSV en Azure Raw. Un Job encadena cuatro tablas Bronze, una tabla Silver por pedido y una Gold por mes prometido, ruta y vendedor. Operaciones consulta los retrasos y el traspaso para decidir qué investigar.</desc>
+<desc id="desc">Airflow carga cinco CSV en Azure Raw. Un Job encadena cinco tablas Bronze, una tabla Silver por pedido y una Gold por mes prometido, ruta y vendedor. Operaciones consulta los retrasos y el traspaso para decidir qué investigar.</desc>
 <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L6 3.5 L0 7" fill="none" stroke="#566e77" stroke-width="1.3"/></marker></defs>
 <rect width="1760" height="990" fill="#ffffff"/>
 <g font-family="Segoe UI, Arial, sans-serif" fill="#19333e">
 <text x="48" y="67" font-size="20" font-weight="700" fill="#486771">OLIST   /   INGENIERÍA DE DATOS   /   G06</text>
 <text x="48" y="147" font-size="53" font-weight="700" fill="#19333e">De la promesa de entrega a la investigación de retrasos</text>
-<text x="49" y="207" font-size="27" fill="#19333e">El producto de Operaciones integra cuatro fuentes y conserva el pedido como unidad de conteo.</text>
+<text x="49" y="207" font-size="27" fill="#19333e">El producto de Operaciones integra cinco fuentes y conserva el pedido como unidad de conteo.</text>
 <rect x="360" y="262" width="1000" height="53" rx="9" fill="#193c4a"/><text x="380" y="296" font-size="24" font-weight="700" fill="#ffffff">Unity Catalog   ·   g06_ops_entregas</text>
 <text x="975" y="296" font-size="22" fill="#e3f0f2">Job en DSAI’s Cluster</text>
 <rect x="48" y="344" width="276" height="416" rx="15" fill="#f1f8fa" stroke="#d7e0e1"/>
 <rect x="66" y="368" width="46" height="5" rx="2" fill="#236783"/><text x="66" y="424" font-size="39" font-weight="700" fill="#236783">Azure Raw</text>
 <text x="66" y="460" font-size="19" fill="#19333e">Airflow · ingesta del parcial</text>
-<text x="66" y="505" font-size="20" font-weight="700" fill="#19333e">Cuatro CSV de Olist</text>
+<text x="66" y="505" font-size="20" font-weight="700" fill="#19333e">Cinco CSV de Olist</text>
 <text x="66" y="536" font-size="19" fill="#284452">Pedidos</text>
 <text x="66" y="562" font-size="19" fill="#284452">Clientes</text>
 <text x="66" y="588" font-size="19" fill="#284452">Ítems de pedido</text>
-<text x="66" y="614" font-size="19" fill="#284452">Vendedores</text>
+<text x="66" y="614" font-size="19" fill="#284452">Vendedores y reseñas</text>
 <text x="66" y="663" font-size="20" font-weight="700" fill="#19333e">Ruta en ADLS</text>
 <text x="66" y="694" font-size="19" fill="#284452" font-family="Consolas, monospace">raw/G6/olist/</text>
 <line x1="327" y1="414" x2="355" y2="414" stroke="#566e77" stroke-width="2" marker-end="url(#arrow)"/><rect x="360" y="344" width="305" height="416" rx="15" fill="#fcf5ef" stroke="#d7e0e1"/>
 <rect x="378" y="368" width="46" height="5" rx="2" fill="#92572b"/><text x="378" y="424" font-size="39" font-weight="700" fill="#92572b">Bronze</text>
-<text x="378" y="460" font-size="19" fill="#19333e">Cuatro tablas Delta</text>
+<text x="378" y="460" font-size="19" fill="#19333e">Cinco tablas Delta</text>
 <text x="378" y="505" font-size="20" font-weight="700" fill="#19333e">Una tabla por fuente</text>
 <text x="378" y="536" font-size="19" fill="#284452" font-family="Consolas, monospace">raw_olist_orders</text>
 <text x="378" y="562" font-size="19" fill="#284452" font-family="Consolas, monospace">raw_olist_customers</text>
 <text x="378" y="588" font-size="19" fill="#284452" font-family="Consolas, monospace">raw_olist_order_items</text>
 <text x="378" y="614" font-size="19" fill="#284452" font-family="Consolas, monospace">raw_olist_sellers</text>
+<text x="378" y="640" font-size="19" fill="#284452" font-family="Consolas, monospace">raw_olist_order_reviews</text>
 <text x="378" y="663" font-size="20" font-weight="700" fill="#19333e">Control de entrada</text>
 <text x="378" y="694" font-size="19" fill="#284452">Filas y claves coinciden</text>
-<text x="378" y="720" font-size="19" fill="#284452">con los cuatro CSV.</text>
+<text x="378" y="720" font-size="19" fill="#284452">con los cinco CSV.</text>
 <line x1="668" y1="414" x2="696" y2="414" stroke="#566e77" stroke-width="2" marker-end="url(#arrow)"/><rect x="701" y="344" width="308" height="416" rx="15" fill="#f1f4f8" stroke="#d7e0e1"/>
 <rect x="719" y="368" width="46" height="5" rx="2" fill="#4e617b"/><text x="719" y="424" font-size="39" font-weight="700" fill="#4e617b">Silver</text>
 <text x="719" y="460" font-size="19" fill="#19333e">Una fila por pedido</text>
@@ -43,7 +44,7 @@
 <text x="719" y="727" font-size="19" fill="#284452">origen indeterminado.</text>
 <line x1="1012" y1="414" x2="1040" y2="414" stroke="#566e77" stroke-width="2" marker-end="url(#arrow)"/><rect x="1045" y="344" width="315" height="416" rx="15" fill="#fcf8ec" stroke="#d7e0e1"/>
 <rect x="1063" y="368" width="46" height="5" rx="2" fill="#846017"/><text x="1063" y="424" font-size="39" font-weight="700" fill="#846017">Gold</text>
-<text x="1063" y="460" font-size="19" fill="#19333e">Una tabla para tres consultas</text>
+<text x="1063" y="460" font-size="19" fill="#19333e">Una tabla de consumo</text>
 <text x="1063" y="505" font-size="20" font-weight="700" fill="#19333e">Tabla de retrasos</text>
 <text x="1063" y="536" font-size="19" fill="#284452" font-family="Consolas, monospace">last_olist_retrasos_</text>
 <text x="1063" y="562" font-size="19" fill="#284452" font-family="Consolas, monospace">ruta_vendedor_mes</text>
@@ -55,16 +56,16 @@
 <rect x="1414" y="368" width="46" height="5" rx="2" fill="#246756"/><text x="1414" y="424" font-size="39" font-weight="700" fill="#246756">Operaciones</text>
 <text x="1414" y="460" font-size="19" fill="#19333e">Revisión mensual de Logística</text>
 <text x="1414" y="505" font-size="20" font-weight="700" fill="#19333e">Recorrido de consulta</text>
-<text x="1414" y="536" font-size="19" fill="#284452">Elegir destino.</text>
-<text x="1414" y="562" font-size="19" fill="#284452">Comparar rutas.</text>
-<text x="1414" y="588" font-size="19" fill="#284452">Investigar un vendedor.</text>
+<text x="1414" y="536" font-size="19" fill="#284452">Medir la puntualidad.</text>
+<text x="1414" y="562" font-size="19" fill="#284452">Comparar rutas y vendedores.</text>
+<text x="1414" y="588" font-size="19" fill="#284452">Contrastar calificaciones.</text>
 <text x="1414" y="663" font-size="20" font-weight="700" fill="#19333e">Criterios</text>
-<text x="1414" y="694" font-size="19" fill="#284452">Volumen de tardíos, tasa</text>
-<text x="1414" y="720" font-size="19" fill="#284452">sobre elegibles y señal</text>
-<text x="1414" y="746" font-size="19" fill="#284452">de traspaso.</text>
+<text x="1414" y="694" font-size="19" fill="#284452">Frecuencia y días de atraso.</text>
+<text x="1414" y="720" font-size="19" fill="#284452">Notas bajas entre pedidos</text>
+<text x="1414" y="746" font-size="19" fill="#284452">con reseña única.</text>
 <line x1="48" x2="1712" y1="798" y2="798" stroke="#bfcecf"/><text x="48" y="847" font-size="27" font-weight="700" fill="#19333e">Marzo de 2018  ·  mes prometido</text>
 <text x="48" y="895" font-size="27" fill="#19333e">8.556 pedidos elegibles</text>
 <text x="423" y="895" font-size="27" fill="#19333e">1.415 entregas tardías</text>
 <text x="807" y="895" font-size="27" fill="#19333e">16,54 % de tardanza</text>
-<text x="48" y="949" font-size="23" fill="#435e69">Entre los tardíos, 1.208 traspasos ocurrieron dentro del plazo, 204 después y 3 quedaron sin evidencia suficiente.</text>
+<text x="48" y="949" font-size="23" fill="#435e69">17.116 días de atraso. Reseñas bajas: 964 de 1.375 tardíos y 741 de 7.015 puntuales con reseña única.</text>
 </g></svg>

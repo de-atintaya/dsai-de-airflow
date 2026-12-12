@@ -87,6 +87,10 @@ Get Account Keys: https://learn.microsoft.com/en-us/azure/storage/common/storage
 
 ### Continuidad con el proyecto final de entregas · 11 de diciembre de 2026
 
+Operaciones mide qué proporción de pedidos llega tarde y cuántos días dura la demora, compara la frecuencia y duración por ruta y vendedor y contrasta las calificaciones de entregas tardías y puntuales. El mes prometido delimita la consulta. Las comparaciones describen asociaciones. [Documentación y evidencias del producto](proyecto_final/g06_olist/README.md)
+
+#### Evidencia histórica de la primera versión
+
 El parcial dejó cinco CSV en `datalake/raw/G6/olist/`. El producto final de Operaciones utiliza cuatro de ellos para priorizar investigaciones de retrasos por destino, ruta y vendedor. Luis Santos es el único integrante de G6. El producto usa datos históricos reales y reúne tres criterios: cantidad de pedidos tardíos, tasa entre entregados elegibles y momento del traspaso al transportista respecto del plazo de despacho.
 
 | Etapa | Estado y evidencia |
@@ -96,7 +100,7 @@ El parcial dejó cinco CSV en `datalake/raw/G6/olist/`. El producto final de Ope
 | Bronze → Silver | `02_silver_olist` se ejecutó en `DSAI's Cluster`. La tabla publicada conserva 99.441 pedidos únicos. Los 1.278 multivendedor tienen origen indeterminado. En marzo de 2018, por mes prometido, se conciliaron 8.556 elegibles, 1.415 tardíos y 67 multivendedor elegibles. [Auditoría de Silver](https://adb-7405606514929835.15.azuredatabricks.net/editor/notebooks/2722220225000511?o=7405606514929835#command/6963813814346199) |
 | Gold y entrega | Gold contiene 45.717 filas agregadas y concilia los 96.470 elegibles de Silver. El Job completó Bronze → Silver → Gold en 3 min 12 s. Las tres consultas de Operaciones reprodujeron marzo de 2018. Unity Catalog muestra los comentarios de Silver (27 columnas) y Gold (9 columnas) y el linaje de las cuatro tablas Bronze a través de Silver hasta Gold. [Run integrado](https://adb-7405606514929835.15.azuredatabricks.net/jobs/850775041447231/runs/527284902010751?o=7405606514929835) · [Guía, código y evidencias de G06](proyecto_final/g06_olist/README.md) |
 
-El recorrido del laboratorio y el final comparten la arquitectura Medallion. El Lab 03 contó pedidos por mes de compra y estado del pedido. El producto de entregas evalúa, por mes prometido, si la entrega incumplió la promesa y si el traspaso fue oportuno. El análisis de reseñas queda como ampliación. [Carpeta de notebooks de G6](https://adb-7405606514929835.15.azuredatabricks.net/browse/folders/2722220225000509?o=7405606514929835)
+El recorrido del laboratorio y el final comparten la arquitectura Medallion. El Lab 03 contó pedidos por mes de compra y estado del pedido. El producto de entregas evalúa, por mes prometido, si la entrega incumplió la promesa y si el traspaso fue oportuno. La versión 2 incorpora las reseñas. [Carpeta de notebooks de G6](https://adb-7405606514929835.15.azuredatabricks.net/browse/folders/2722220225000509?o=7405606514929835)
 
 ### Objetivo y alcance
 

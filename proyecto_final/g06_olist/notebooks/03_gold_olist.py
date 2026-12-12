@@ -4,7 +4,7 @@
 # MAGIC Siguiendo el ejemplo de ventas de UTEC Retail, una tabla de negocio alimenta varias consultas.
 # MAGIC Cada fila reúne pedidos elegibles del mismo mes prometido, origen aproximado, destino y vendedor o categoría.
 # MAGIC El origen es el estado registrado del vendedor. El destino es el estado del cliente. Los grupos indeterminados participan en los totales.
-# MAGIC Las tres consultas finales son de lectura. Seleccionar el primer día del mes, el estado de destino y el de origen en los parámetros.
+# MAGIC Las consultas finales son de lectura. Seleccionar el primer día del mes, el estado de destino y el de origen en los parámetros.
 # MAGIC La publicación procesa el histórico completo. Los filtros solo se aplican al consultar.
 
 # COMMAND ----------
@@ -41,10 +41,16 @@ def conteos_pedido():
         contar_senal("dentro_del_plazo").alias("traspaso_dentro"),
         contar_senal("posterior_al_plazo").alias("traspaso_posterior"),
         contar_senal("sin_evidencia_suficiente").alias("sin_evidencia"),
+        F.sum("dias_atraso").alias("dias_atraso_total"),
+        F.count(F.when(F.col("tardio"), F.col("calificacion"))).alias("tardios_evaluados"),
+        F.count(F.when(F.col("tardio") & (F.col("calificacion") <= 2), 1)).alias("tardios_nota_baja"),
+        F.count(F.when(~F.col("tardio"), F.col("calificacion"))).alias("puntuales_evaluados"),
+        F.count(F.when(~F.col("tardio") & (F.col("calificacion") <= 2), 1)).alias("puntuales_nota_baja"),
     ]
 
 gold = base.groupBy(*grano).agg(*conteos_pedido())
-medidas = ["entregados_elegibles", "tardios", "traspaso_dentro", "traspaso_posterior", "sin_evidencia"]
+medidas = ["entregados_elegibles", "tardios", "traspaso_dentro", "traspaso_posterior", "sin_evidencia",
+           "dias_atraso_total", "tardios_evaluados", "tardios_nota_baja", "puntuales_evaluados", "puntuales_nota_baja"]
 
 # COMMAND ----------
 
@@ -71,7 +77,10 @@ if por_ruta_silver.exceptAll(por_ruta_gold).take(1) or por_ruta_gold.exceptAll(p
 # COMMAND ----------
 
 # Recarga completa del histórico fijo. La relectura contrasta claves y las cinco medidas.
-gold.write.format("delta").mode("overwrite").saveAsTable(tabla_gold)
+ref_marzo = gold.where("mes_prometido = DATE '2018-03-01'").agg(*[F.sum(m) for m in medidas]).first()
+if tuple(ref_marzo) != (8556, 1415, 1208, 204, 3, 17116, 1375, 964, 7015, 741):
+    raise ValueError(f"Medidas de marzo inesperadas: {ref_marzo}")
+gold.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable(tabla_gold)
 publicada = spark.table(tabla_gold).select(*grano, *medidas)
 esperada = gold.select(*grano, *medidas)
 if publicada.exceptAll(esperada).take(1) or esperada.exceptAll(publicada).take(1):
@@ -90,6 +99,8 @@ print(f"GOLD_G06_OK: {grupos} filas agregadas, {pedidos} pedidos elegibles en {t
 # MAGIC        SUM(entregados_elegibles) AS elegibles,
 # MAGIC        SUM(tardios) AS pedidos_tardios,
 # MAGIC        ROUND(100.0 * TRY_DIVIDE(SUM(tardios), SUM(entregados_elegibles)), 2) AS tasa_tardanza_pct,
+# MAGIC        SUM(dias_atraso_total) AS dias_acumulados,
+# MAGIC        ROUND(TRY_DIVIDE(SUM(dias_atraso_total), SUM(tardios)), 2) AS dias_por_tardio,
 # MAGIC        SUM(traspaso_dentro) AS tardios_traspaso_dentro,
 # MAGIC        SUM(traspaso_posterior) AS tardios_traspaso_posterior,
 # MAGIC        SUM(sin_evidencia) AS tardios_sin_evidencia
@@ -110,6 +121,8 @@ print(f"GOLD_G06_OK: {grupos} filas agregadas, {pedidos} pedidos elegibles en {t
 # MAGIC        SUM(entregados_elegibles) AS elegibles,
 # MAGIC        SUM(tardios) AS pedidos_tardios,
 # MAGIC        ROUND(100.0 * TRY_DIVIDE(SUM(tardios), SUM(entregados_elegibles)), 2) AS tasa_tardanza_pct,
+# MAGIC        SUM(dias_atraso_total) AS dias_acumulados,
+# MAGIC        ROUND(TRY_DIVIDE(SUM(dias_atraso_total), SUM(tardios)), 2) AS dias_por_tardio,
 # MAGIC        SUM(traspaso_dentro) AS tardios_traspaso_dentro,
 # MAGIC        SUM(traspaso_posterior) AS tardios_traspaso_posterior,
 # MAGIC        SUM(sin_evidencia) AS tardios_sin_evidencia
@@ -131,6 +144,8 @@ print(f"GOLD_G06_OK: {grupos} filas agregadas, {pedidos} pedidos elegibles en {t
 # MAGIC        SUM(entregados_elegibles) AS elegibles,
 # MAGIC        SUM(tardios) AS pedidos_tardios,
 # MAGIC        ROUND(100.0 * TRY_DIVIDE(SUM(tardios), SUM(entregados_elegibles)), 2) AS tasa_tardanza_pct,
+# MAGIC        SUM(dias_atraso_total) AS dias_acumulados,
+# MAGIC        ROUND(TRY_DIVIDE(SUM(dias_atraso_total), SUM(tardios)), 2) AS dias_por_tardio,
 # MAGIC        SUM(traspaso_dentro) AS tardios_traspaso_dentro,
 # MAGIC        SUM(traspaso_posterior) AS tardios_traspaso_posterior,
 # MAGIC        SUM(sin_evidencia) AS tardios_sin_evidencia
@@ -140,6 +155,19 @@ print(f"GOLD_G06_OK: {grupos} filas agregadas, {pedidos} pedidos elegibles en {t
 # MAGIC   AND origen = UPPER(TRIM(:origen_consulta))
 # MAGIC GROUP BY origen, destino, vendedor_o_categoria
 # MAGIC ORDER BY pedidos_tardios DESC, tasa_tardanza_pct DESC, origen, destino, vendedor_o_categoria
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC SELECT SUM(entregados_elegibles) AS entregados, SUM(tardios) AS tardios,
+# MAGIC        ROUND(100 * TRY_DIVIDE(SUM(tardios), SUM(entregados_elegibles)), 2) AS pct_tardios,
+# MAGIC        ROUND(TRY_DIVIDE(SUM(dias_atraso_total), SUM(tardios)), 2) AS dias_por_tardio,
+# MAGIC        SUM(tardios_evaluados) AS evaluados_tardios, SUM(tardios_nota_baja) AS bajas_tardios,
+# MAGIC        ROUND(100 * TRY_DIVIDE(SUM(tardios_nota_baja), SUM(tardios_evaluados)), 2) AS pct_bajas_tardios,
+# MAGIC        SUM(puntuales_evaluados) AS evaluados_puntuales, SUM(puntuales_nota_baja) AS bajas_puntuales,
+# MAGIC        ROUND(100 * TRY_DIVIDE(SUM(puntuales_nota_baja), SUM(puntuales_evaluados)), 2) AS pct_bajas_puntuales
+# MAGIC FROM IDENTIFIER(CONCAT(TRIM(:catalogo_producto), '.gold.last_olist_retrasos_ruta_vendedor_mes'))
+# MAGIC WHERE mes_prometido = CAST(:mes_consulta AS DATE)
 
 # COMMAND ----------
 
@@ -171,8 +199,13 @@ print("GOLD_MARZO_OK: 8 referencias conciliadas")
 # COMMAND ----------
 
 # Diccionario del producto. Aplicar después de la recarga y verificar en Unity Catalog.
-comentario_tabla = "Pedidos elegibles y tardíos de Olist por mes prometido, ruta y vendedor o categoría, con el estado del traspaso de los tardíos al transportista."
+comentario_tabla = "Pedidos elegibles y tardíos de Olist por mes prometido, ruta y vendedor o categoría, con días de atraso, señal de traspaso y calificaciones por puntualidad."
 comentarios = {
+    "dias_atraso_total": "Suma de días calendario de atraso de los pedidos del grupo.",
+    "tardios_evaluados": "Pedidos tardíos con una sola reseña.",
+    "tardios_nota_baja": "Pedidos tardíos con reseña única de una o dos estrellas.",
+    "puntuales_evaluados": "Pedidos puntuales con una sola reseña.",
+    "puntuales_nota_baja": "Pedidos puntuales con reseña única de una o dos estrellas.",
     "mes_prometido": "Primer día del mes de entrega prometido al cliente.",
     "origen": "Estado del vendedor único, usado como origen aproximado. INDETERMINADO si falta el estado válido o un vendedor único.",
     "destino": "Estado del cliente. INDETERMINADO si falta un estado válido.",

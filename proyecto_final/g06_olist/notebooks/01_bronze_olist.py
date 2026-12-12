@@ -42,6 +42,10 @@ fuentes = {
         "order_id order_item_id product_id seller_id shipping_limit_date price freight_value",
         ["order_id", "order_item_id"], 112650,
     ),
+    "order_reviews": (
+        "review_id order_id review_score review_comment_title review_comment_message review_creation_date review_answer_timestamp",
+        ["order_id", "review_id"], 99224,
+    ),
     "sellers": (
         "seller_id seller_zip_code_prefix seller_city seller_state",
         ["seller_id"], 3095,
@@ -64,14 +68,22 @@ def validar_claves(df, claves, esperado, origen):
 
 # COMMAND ----------
 
-# Validar las cuatro fuentes antes de escribir la primera tabla.
+# Validar las cinco fuentes antes de escribir la primera tabla.
 entradas = {}
 for entidad, (cabecera, claves, esperado) in fuentes.items():
     archivo = f"{ruta_raw}/olist_{entidad}_dataset.csv"
-    df = spark.read.options(header=True, inferSchema=False, mode="FAILFAST").csv(archivo)
+    lector = spark.read.options(header=True, inferSchema=False, mode="FAILFAST")
+    if entidad == "order_reviews":
+        lector = lector.options(multiLine=True, escape='"')
+    df = lector.csv(archivo)
     if df.columns != cabecera.split():
         raise ValueError(f"Cabecera inesperada en {archivo}: {df.columns}")
     validar_claves(df, claves, esperado, archivo)
+    if entidad == "order_reviews":
+        if df.where("review_score IS NULL OR review_score NOT IN ('1','2','3','4','5')").take(1):
+            raise ValueError("Calificación inválida en Raw")
+        if df.select("order_id").distinct().count() != 98673:
+            raise ValueError("Cobertura inesperada de pedidos con reseña")
     entradas[entidad] = df
 
 # COMMAND ----------
@@ -104,4 +116,4 @@ for entidad, df in entradas.items():
     print(f"{entidad}: solo_raw={solo_raw}, solo_bronze={solo_bronze}")
     if solo_raw or solo_bronze:
         raise ValueError(f"Diferencias de claves en {tabla}")
-print("BRONZE_G06_OK: cuatro tablas conciliadas con Raw")
+print("BRONZE_G06_OK: cinco tablas conciliadas con Raw")
